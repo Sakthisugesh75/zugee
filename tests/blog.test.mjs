@@ -11,10 +11,16 @@ import {
   articleSchema,
   blogBreadcrumbSchema,
   getPost,
+  postFaqs,
   postHeadings,
+  postMarkdown,
+  postPageSchema,
+  postPath,
   publishedPosts
 } from "../lib/blog.js";
 import { PRODUCTS, productPagePath } from "../lib/products.js";
+import { buildBlogFeed } from "../lib/feed.js";
+import { buildLlmsFullTxt, buildLlmsTxt } from "../lib/llms.js";
 
 const SITE = "https://www.example.com";
 const REQUIRED = ["slug", "title", "h1", "description", "category", "author", "datePublished", "dateModified", "ogImage", "relatedProductSlug", "blocks"];
@@ -129,4 +135,68 @@ test("the trip sheet Excel template exists in public/downloads", () => {
       assert.ok(fs.existsSync(path.join(process.cwd(), "public", block.href)), `${post.slug}: ${block.href} missing`);
     }
   }
+});
+
+test("every published post opens with a quick answer and ends with an FAQ", () => {
+  for (const post of publishedPosts()) {
+    const summary = post.blocks.find((b) => b.type === "summary");
+    assert.ok(summary?.items.length >= 3, `${post.slug}: no quick-answer summary`);
+    assert.ok(post.blocks.indexOf(summary) <= 3, `${post.slug}: quick answer should sit under the intro`);
+    assert.ok(postFaqs(post).length >= 3, `${post.slug}: fewer than 3 FAQs`);
+    assert.ok(postHeadings(post).some((h) => h.id === "faq"), `${post.slug}: FAQ missing from the contents`);
+  }
+});
+
+test("FAQPage structured data matches the rendered FAQ word for word", () => {
+  for (const post of publishedPosts()) {
+    const graph = postPageSchema(post, SITE)["@graph"];
+    assert.deepEqual(graph.map((node) => node["@type"]), ["Article", "BreadcrumbList", "FAQPage"]);
+    const faq = graph[2];
+    assert.equal(faq["@id"], `${SITE}${postPath(post)}#faq`);
+    assert.deepEqual(
+      faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]),
+      postFaqs(post).map((item) => [item.q, item.a])
+    );
+    for (const key of allKeys(graph)) assert.ok(!BANNED_KEYS.test(key), `${post.slug}: "${key}"`);
+  }
+});
+
+test("'Read next' links point at a published post or a product page", () => {
+  const targets = new Set([
+    ...publishedPosts().map(postPath),
+    ...PRODUCTS.map(productPagePath).filter(Boolean)
+  ]);
+  for (const post of BLOG_POSTS) {
+    for (const block of post.blocks.filter((b) => b.type === "link")) {
+      assert.ok(targets.has(block.href), `${post.slug}: ${block.href} is not a live page`);
+      assert.notEqual(block.href, postPath(post), `${post.slug}: links to itself`);
+    }
+  }
+});
+
+test("table rows have one cell per column", () => {
+  for (const post of BLOG_POSTS) {
+    for (const block of post.blocks.filter((b) => b.type === "table")) {
+      for (const row of block.rows) assert.equal(row.cells.length, block.columns.length, `${post.slug}: ${row.cells[0]}`);
+    }
+  }
+});
+
+test("RSS feed lists every published post, newest first, as valid escaped XML", () => {
+  const feed = buildBlogFeed(SITE);
+  assert.match(feed, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
+  const links = [...feed.matchAll(/<item>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/g)].map((m) => m[1]);
+  assert.deepEqual(links, publishedPosts().map((post) => `${SITE}${postPath(post)}`));
+  assert.ok(!/&(?!(lt|gt|amp|apos|quot);)/.test(feed), "unescaped ampersand");
+});
+
+test("llms.txt links every post; llms-full.txt carries every post in full", () => {
+  const index = buildLlmsTxt(SITE);
+  const full = buildLlmsFullTxt(SITE);
+  for (const post of publishedPosts()) {
+    assert.ok(index.includes(`${SITE}${postPath(post)}`), `${post.slug} missing from llms.txt`);
+    assert.ok(full.includes(postFaqs(post)[0].a), `${post.slug} body missing from llms-full.txt`);
+    assert.ok(postMarkdown(post, SITE).startsWith(`# ${post.h1}\n`));
+  }
+  for (const text of [index, full]) assert.ok(!/TODO|undefined|\[object Object\]/.test(text));
 });

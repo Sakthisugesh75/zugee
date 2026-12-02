@@ -1,7 +1,8 @@
 // components/blog/PostBody.jsx
 // Renders a post's structured blocks (lib/blog.js) as article HTML. A server component.
 
-import { Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
 
 const H2 = "scroll-mt-28 text-2xl sm:text-3xl font-extrabold text-fg tracking-tight leading-tight mt-12 mb-4";
 const H3 = "text-lg sm:text-xl font-bold text-fg mt-8 mb-3";
@@ -153,6 +154,44 @@ function Block({ block }) {
             </li>
           ))}
         </ol>
+      );
+    case "summary":
+      return (
+        <aside aria-labelledby="quick-answer" className="my-8 p-5 sm:p-6 rounded-2xl bg-cyan-500/[0.06] border border-cyan-400/30">
+          <p id="quick-answer" className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">
+            Quick answer
+          </p>
+          <ul className="list-disc pl-5 space-y-2 text-base sm:text-lg text-slate-200 leading-relaxed marker:text-cyan-400 m-0">
+            {block.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </aside>
+      );
+    case "link":
+      return (
+        <p className="mb-8">
+          <Link href={block.href} className="inline-flex items-center gap-2 text-base sm:text-lg font-semibold text-cyan-400 hover:text-cyan-300 hover:underline">
+            <span>Read next: {block.text}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </p>
+      );
+    case "faq":
+      return (
+        <section aria-labelledby={block.id}>
+          <h2 id={block.id} className={H2}>
+            {block.text}
+          </h2>
+          <div className="space-y-4 mb-6">
+            {block.items.map((item) => (
+              <div key={item.q} className="p-5 rounded-2xl bg-card border border-line shadow-card">
+                <h3 className="text-lg sm:text-xl font-bold text-fg mb-2">{item.q}</h3>
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed m-0">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       );
     default:
       return null;

@@ -8,6 +8,8 @@ import path from "node:path";
 import { PRODUCTS, availableProducts, productFullName } from "../lib/products.js";
 import { PRODUCT_PAGES, getProductPage, productPages } from "../lib/product-pages.js";
 import { productPageSchema } from "../lib/structured-data.js";
+import { buildLlmsFullTxt, buildLlmsTxt } from "../lib/llms.js";
+import { CANONICAL_SITE_URL } from "../lib/site.js";
 
 const SITE = "https://www.example.com";
 const pages = productPages();
@@ -235,8 +237,8 @@ test("no retired product name appears on the site", () => {
     // Retired by the 2026-10-18 suite rebrand.
     /Fleetova|Tourvana|Aqurix|Estatova|Fabrova|Scholora|Campora|Roomora|Resortique|Clinivance/, /Zugee Omni/
   ];
-  const llms = fs.readFileSync(path.join(import.meta.dirname, "..", "public", "llms.txt"), "utf8");
-  for (const { file, code } of [...siteSource(), { file: "public/llms.txt", code: llms }]) {
+  const llms = buildLlmsFullTxt(CANONICAL_SITE_URL);
+  for (const { file, code } of [...siteSource(), { file: "/llms-full.txt", code: llms }]) {
     for (const name of RETIRED) assert.ok(!name.test(code), `${file} still says ${name}`);
   }
 });
@@ -247,8 +249,8 @@ test("ZUGEE Omni is always written in full", () => {
   }
 });
 
-test("public/llms.txt lists every product page under its suite name", () => {
-  const llms = fs.readFileSync(path.join(import.meta.dirname, "..", "public", "llms.txt"), "utf8").replace(/\r\n/g, "\n");
+test("/llms.txt lists every product page under its suite name", () => {
+  const llms = buildLlmsTxt(CANONICAL_SITE_URL);
   for (const { product } of pages) {
     assert.match(llms, new RegExp(`\\*\\*${product.name}\\*\\* — .+\\n\\s+https://www\\.getzugee\\.com/${product.pageSlug}\\n`), product.name);
   }

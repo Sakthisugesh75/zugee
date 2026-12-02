@@ -2,6 +2,7 @@
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { searchVerification, SITE_URL } from "@/lib/site";
+import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
 import { organizationSchema, serializeJsonLd } from "@/lib/structured-data";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -32,6 +33,9 @@ export const metadata = {
   },
   description: SHARE_DESCRIPTION,
   authors: [{ name: "Zugee Systems Technologies Pvt. Ltd." }],
+  // Advertises the blog's RSS feed on every page. Pages that set their own `alternates` (canonical)
+  // replace this object, so the blog pages repeat it.
+  alternates: { types: FEED_ALTERNATE_TYPES },
   openGraph: {
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,

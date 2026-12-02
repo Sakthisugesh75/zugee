@@ -9,6 +9,7 @@ import PostCard from "@/components/blog/PostCard";
 import { formatPostDate, getPost, postHeadings, postPageSchema, postPath, publishedPosts } from "@/lib/blog";
 import { PRODUCTS, productPagePath } from "@/lib/products";
 import { serializeJsonLd } from "@/lib/structured-data";
+import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
 
 export const dynamicParams = false;
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: post.title },
     description: post.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: FEED_ALTERNATE_TYPES },
     openGraph: {
       title: post.title,
       description: post.description,

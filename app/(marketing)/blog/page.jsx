@@ -4,6 +4,7 @@
 import Link from "next/link";
 import PostCard from "@/components/blog/PostCard";
 import { publishedPosts } from "@/lib/blog";
+import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
 
 const TITLE = "Blog | Guides for Indian Small Businesses by ZUGEE";
 const DESCRIPTION =
@@ -12,7 +13,7 @@ const DESCRIPTION =
 export const metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", types: FEED_ALTERNATE_TYPES },
   // openGraph and twitter replace the root layout's objects, so every field is repeated.
   openGraph: {
     title: TITLE,
