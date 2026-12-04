@@ -391,7 +391,8 @@ export default function HeroProductPreview() {
           <Activity className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
           <span>What the driver taps on the phone shows up in the office — no re-entry.</span>
         </div>
-        <span className="font-mono text-slate-500 font-semibold shrink-0">Interactive Preview — Click any row or tab</span>
+        {/* Says "sample data" so the made-up amounts and names above are never read as real customer data. */}
+        <span className="font-mono text-slate-500 font-semibold shrink-0">Sample data · Click any row or tab</span>
       </div>
     </div>
   );

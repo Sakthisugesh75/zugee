@@ -1,6 +1,7 @@
 // scripts/generate-download-templates.mjs
-// Writes the blog's printable Excel templates to public/downloads/: the trip sheet
-// (/blog/trip-sheet-format) and the patient registration form (/blog/patient-registration-form-format).
+// Writes the blog's printable Excel templates to public/downloads/: the trip sheet, cab duty slip and
+// daily trip sheet (/blog/trip-sheet-format) and the patient registration form
+// (/blog/patient-registration-form-format).
 // No dependencies: an .xlsx is a zip of XML files, so this builds a minimal OOXML package and zips it
 // with node's zlib. The fields come from lib/blog.js, so each download always matches its post's table.
 //
@@ -11,6 +12,10 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import {
+  CAB_DUTY_SLIP_DOWNLOAD,
+  CAB_TRIP_SHEET_FIELDS,
+  DAILY_TRIP_SHEET,
+  DAILY_TRIP_SHEET_DOWNLOAD,
   PATIENT_REGISTRATION_DOWNLOAD,
   PATIENT_REGISTRATION_FIELDS,
   TRIP_SHEET_DOWNLOAD,
@@ -20,24 +25,27 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // created: the date stamped in the file's properties, fixed so each file is byte-identical on every run.
+// A template with `fields` is a two-column form; one with `grid` is a log sheet with a line per run.
 const TEMPLATES = [
   { title: "Trip Sheet", fields: TRIP_SHEET_FIELDS, href: TRIP_SHEET_DOWNLOAD, created: "2026-10-31" },
+  { title: "Cab Duty Slip", fields: CAB_TRIP_SHEET_FIELDS, href: CAB_DUTY_SLIP_DOWNLOAD, created: "2026-12-04" },
+  { title: "Daily Trip Sheet", grid: DAILY_TRIP_SHEET, href: DAILY_TRIP_SHEET_DOWNLOAD, created: "2026-12-04" },
   { title: "Patient Registration Form", fields: PATIENT_REGISTRATION_FIELDS, href: PATIENT_REGISTRATION_DOWNLOAD, created: "2026-12-04" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
-/** The OOXML parts of one printable two-column template: a title row, a header row, one row per field. */
-function templateFiles({ title, fields, created }) {
-  // ---------- Sheet ----------
-  // Row 1: title (merged A1:B1). Row 2: header. Rows 3..: one per field.
-  // Styles (cellXfs index): 1 title, 2 header, 3 field, 4 bold field, 5 entry cell.
-  const cell = (ref, text, style) =>
-    text === null
-      ? `<c r="${ref}" s="${style}"/>`
-      : `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${esc(text)}</t></is></c>`;
+const cell = (ref, text, style) =>
+  text === null
+    ? `<c r="${ref}" s="${style}"/>`
+    : `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${esc(text)}</t></is></c>`;
 
+/**
+ * Two-column form: row 1 title (merged A1:B1), row 2 header, then one row per field.
+ * Styles (cellXfs index): 1 title, 2 header, 3 field, 4 bold field, 5 entry cell.
+ */
+function formSheet({ title, fields }) {
   const rows = [
     `<row r="1" ht="30" customHeight="1">${cell("A1", title, 1)}${cell("B1", null, 1)}</row>`,
     `<row r="2" ht="22" customHeight="1">${cell("A2", "Field", 2)}${cell("B2", "Entry", 2)}</row>`,
@@ -46,19 +54,66 @@ function templateFiles({ title, fields, created }) {
       return `<row r="${r}" ht="24" customHeight="1">${cell(`A${r}`, field.label, field.bold ? 4 : 3)}${cell(`B${r}`, null, 5)}</row>`;
     })
   ];
-  const lastRow = fields.length + 2;
+  return {
+    lastCell: `B${fields.length + 2}`,
+    cols: '<col min="1" max="1" width="34" customWidth="1"/><col min="2" max="2" width="52" customWidth="1"/>',
+    rows,
+    merges: ["A1:B1"],
+    orientation: "portrait"
+  };
+}
+
+/**
+ * Log sheet (one line per run): title, label/entry rows above the grid, a column header row, blank
+ * lines to fill in, then label/entry rows below. Each entry spans every column after the label.
+ */
+function gridSheet({ title, grid }) {
+  const letters = grid.columns.map((_, i) => String.fromCharCode(65 + i));
+  const last = letters.at(-1);
+  const rows = [];
+  const merges = [`A1:${last}1`];
+  const add = (height, cells) => rows.push(`<row r="${rows.length + 1}" ht="${height}" customHeight="1">${cells}</row>`);
+  const pair = (label) => {
+    const r = rows.length + 1;
+    merges.push(`B${r}:${last}${r}`);
+    add(24, cell(`A${r}`, label, 3) + letters.slice(1).map((l) => cell(`${l}${r}`, null, 5)).join(""));
+  };
+  add(30, letters.map((l, i) => cell(`${l}1`, i === 0 ? title : null, 1)).join(""));
+  grid.above.forEach(pair);
+  const headRow = rows.length + 1;
+  add(22, grid.columns.map((column, i) => cell(`${letters[i]}${headRow}`, column.label, 2)).join(""));
+  for (let n = 0; n < grid.lines; n++) {
+    const r = rows.length + 1;
+    add(24, letters.map((l) => cell(`${l}${r}`, null, 5)).join(""));
+  }
+  grid.below.forEach(pair);
+  return {
+    lastCell: `${last}${rows.length}`,
+    cols: grid.columns.map((column, i) => `<col min="${i + 1}" max="${i + 1}" width="${column.width}" customWidth="1"/>`).join(""),
+    rows,
+    merges,
+    orientation: "landscape"
+  };
+}
+
+/** The OOXML parts of one printable template: a two-column form, or a log sheet when it has a grid. */
+function templateFiles(template) {
+  const { title, created } = template;
+  const { lastCell, cols, rows, merges, orientation } = template.grid ? gridSheet(template) : formSheet(template);
+  const lastRow = lastCell.replace(/^[A-Z]+/, "");
+  const lastCol = lastCell.replace(/\d+$/, "");
 
   const sheet = `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
-<dimension ref="A1:B${lastRow}"/>
+<dimension ref="A1:${lastCell}"/>
 <sheetViews><sheetView workbookViewId="0" showGridLines="1"><selection activeCell="B3" sqref="B3"/></sheetView></sheetViews>
 <sheetFormatPr defaultRowHeight="15"/>
-<cols><col min="1" max="1" width="34" customWidth="1"/><col min="2" max="2" width="52" customWidth="1"/></cols>
+<cols>${cols}</cols>
 <sheetData>${rows.join("")}</sheetData>
-<mergeCells count="1"><mergeCell ref="A1:B1"/></mergeCells>
+<mergeCells count="${merges.length}">${merges.map((ref) => `<mergeCell ref="${ref}"/>`).join("")}</mergeCells>
 <printOptions horizontalCentered="1" gridLines="1"/>
 <pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
-<pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>
+<pageSetup paperSize="9" orientation="${orientation}" fitToWidth="1" fitToHeight="0"/>
 </worksheet>`;
 
   const styles = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -91,7 +146,7 @@ function templateFiles({ title, fields, created }) {
   const workbook = `${XML}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <bookViews><workbookView/></bookViews>
 <sheets><sheet name="${title}" sheetId="1" r:id="rId1"/></sheets>
-<definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'${title}'!$A$1:$B$${lastRow}</definedName></definedNames>
+<definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'${title}'!$A$1:$${lastCol}$${lastRow}</definedName></definedNames>
 </workbook>`;
 
   const files = {
@@ -197,5 +252,6 @@ for (const template of TEMPLATES) {
   const out = path.join(ROOT, "public", template.href);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, zip(templateFiles(template)));
-  console.log(`Wrote ${path.relative(ROOT, out)} (${template.fields.length} fields)`);
+  const size = template.grid ? `${template.grid.columns.length} columns` : `${template.fields.length} fields`;
+  console.log(`Wrote ${path.relative(ROOT, out)} (${size})`);
 }

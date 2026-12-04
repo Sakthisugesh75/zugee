@@ -1,8 +1,9 @@
 // components/blog/PostBody.jsx
 // Renders a post's structured blocks (lib/blog.js) as article HTML. A server component.
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 
 const H2 = "scroll-mt-28 text-2xl sm:text-3xl font-extrabold text-fg tracking-tight leading-tight mt-12 mb-4";
 const H3 = "text-lg sm:text-xl font-bold text-fg mt-8 mb-3";
@@ -126,12 +127,32 @@ function Block({ block }) {
       return <DataTable block={block} />;
     case "download":
       return (
-        <p className="mb-8">
+        <p className="mb-8 flex flex-wrap gap-3">
           <a href={block.href} download className="btn-primary text-base !py-3 !px-7">
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{block.label}</span>
           </a>
+          {block.pdf && (
+            <a href={block.pdf} download className="btn-secondary text-base !py-3 !px-7">
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>Download PDF</span>
+            </a>
+          )}
         </p>
+      );
+    case "image":
+      return (
+        <figure className="my-8">
+          <Image
+            src={block.src}
+            alt={block.alt}
+            width={block.width}
+            height={block.height}
+            sizes="(max-width: 768px) 100vw, 720px"
+            className="w-full h-auto rounded-2xl border border-line shadow-card bg-white"
+          />
+          {block.caption && <figcaption className="mt-3 text-sm text-slate-400 text-center">{block.caption}</figcaption>}
+        </figure>
       );
     case "mistakes":
       return (

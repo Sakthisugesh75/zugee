@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { PRODUCTS, availableProducts, productFullName } from "../lib/products.js";
-import { PRODUCT_PAGES, getProductPage, productPages } from "../lib/product-pages.js";
+import { PRODUCT_PAGES, getProductPage, productAtAGlance, productPages } from "../lib/product-pages.js";
 import { productPageSchema } from "../lib/structured-data.js";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../lib/llms.js";
 import { CANONICAL_SITE_URL } from "../lib/site.js";
@@ -349,4 +349,18 @@ test("the products hub lists every product page, in its structured data too", as
   assert.match(hub, /canonical: "\/products"/);
   assert.match(read("components", "layout", "Footer.jsx"), /<Link href="\/products"[^>]*>\s*View all products/);
   assert.match(read("app", "sitemap.js"), /\/products`,[\s\S]{0,120}priority: 0\.9/);
+});
+
+test("each product page's at-a-glance answer is short, quotable and built from its own data", () => {
+  for (const entry of productPages()) {
+    const { answer, facts } = productAtAGlance(entry);
+    const words = answer.split(/\s+/).length;
+    assert.ok(words >= 30 && words <= 60, `${entry.product.name}: answer is ${words} words`);
+    assert.ok(answer.startsWith(`${entry.product.name} is `), entry.product.name);
+    // Lower-casing the H1 must never break an acronym ("eRP", "pG").
+    assert.ok(!/[a-z][A-Z]/.test(answer), `${entry.product.name}: "${answer}"`);
+    assert.ok(!/undefined|TODO/.test(JSON.stringify(facts)));
+    assert.deepEqual(facts.map((f) => f.label), ["Made for", "Replaces", "Runs on", "Setup", "Your data", "Pricing"]);
+    assert.ok(facts.every((f) => f.value.length > 0));
+  }
 });

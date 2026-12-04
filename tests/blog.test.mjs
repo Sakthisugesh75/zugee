@@ -16,7 +16,9 @@ import {
   postMarkdown,
   postPageSchema,
   postPath,
-  publishedPosts
+  postsForProduct,
+  publishedPosts,
+  relatedPosts
 } from "../lib/blog.js";
 import { PRODUCTS, productPagePath } from "../lib/products.js";
 import { buildBlogFeed } from "../lib/feed.js";
@@ -199,4 +201,52 @@ test("llms.txt links every post; llms-full.txt carries every post in full", () =
     assert.ok(postMarkdown(post, SITE).startsWith(`# ${post.h1}\n`));
   }
   for (const text of [index, full]) assert.ok(!/TODO|undefined|\[object Object\]/.test(text));
+});
+
+test("related posts put the same category first and never repeat the post itself", () => {
+  for (const post of publishedPosts()) {
+    const related = relatedPosts(post);
+    assert.ok(related.length <= 3);
+    assert.ok(!related.some((p) => p.slug === post.slug), `${post.slug} suggests itself`);
+    const firstOther = related.findIndex((p) => p.category !== post.category);
+    if (firstOther !== -1) {
+      assert.ok(related.slice(firstOther).every((p) => p.category !== post.category), `${post.slug}: same-category post after another category`);
+    }
+  }
+  // Every other Fleet & Transport post comes before any post from another category.
+  const tripSheet = getPost("trip-sheet-format");
+  const sameCategory = publishedPosts().filter((p) => p.slug !== tripSheet.slug && p.category === tripSheet.category);
+  assert.deepEqual(
+    relatedPosts(tripSheet).slice(0, sameCategory.length).map((p) => p.slug),
+    sameCategory.slice(0, 3).map((p) => p.slug)
+  );
+});
+
+test("each product page lists exactly the guides whose CTA points at it", () => {
+  for (const product of PRODUCTS.filter((p) => p.pageSlug)) {
+    const guides = postsForProduct(product.pageSlug);
+    assert.deepEqual(
+      guides.map((p) => p.slug),
+      publishedPosts().filter((p) => p.relatedProductSlug === product.pageSlug).map((p) => p.slug)
+    );
+  }
+  assert.ok(postsForProduct("fleet-management-software").some((p) => p.slug === "trip-sheet-format"));
+});
+
+test("template images and PDFs exist, with alt text and the declared size", async () => {
+  const { default: sharp } = await import("sharp");
+  for (const post of BLOG_POSTS) {
+    for (const block of post.blocks.filter((b) => b.type === "image")) {
+      const file = path.join(process.cwd(), "public", block.src);
+      assert.ok(fs.existsSync(file), `${post.slug}: ${block.src} missing; run node scripts/generate-template-previews.mjs`);
+      assert.ok(block.alt.length >= 40, `${post.slug}: ${block.src} needs descriptive alt text`);
+      const meta = await sharp(file).metadata();
+      assert.deepEqual([meta.width, meta.height], [block.width, block.height], `${post.slug}: ${block.src} size`);
+    }
+    for (const block of post.blocks.filter((b) => b.type === "download" && b.pdf)) {
+      const file = path.join(process.cwd(), "public", block.pdf);
+      assert.ok(fs.existsSync(file), `${post.slug}: ${block.pdf} missing`);
+      assert.equal(fs.readFileSync(file).subarray(0, 5).toString(), "%PDF-");
+    }
+  }
 });

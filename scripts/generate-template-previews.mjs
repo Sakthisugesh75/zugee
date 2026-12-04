@@ -1,0 +1,193 @@
+// scripts/generate-template-previews.mjs
+// Writes the blog templates as printable A4 PDFs (public/downloads/*.pdf) and as preview images
+// (public/blog/*.webp) shown in the posts. Each template is laid out as an HTML page and printed or
+// screenshotted by a headless Chromium browser (Edge or Chrome), then the screenshot is converted to
+// WebP with sharp. The fields come from lib/blog.js, so the PDFs and images match the Excel files
+// from scripts/generate-download-templates.mjs.
+//
+// Run: node scripts/generate-template-previews.mjs   (set BROWSER_PATH if Edge/Chrome isn't found)
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import sharp from "sharp";
+import {
+  CAB_DUTY_SLIP_PDF,
+  CAB_TRIP_SHEET_FIELDS,
+  DAILY_TRIP_SHEET,
+  DAILY_TRIP_SHEET_PDF,
+  PATIENT_REGISTRATION_FIELDS,
+  PATIENT_REGISTRATION_IMAGE,
+  PATIENT_REGISTRATION_PDF,
+  TEMPLATE_IMAGE_SIZE,
+  TRIP_SHEET_FIELDS,
+  TRIP_SHEET_IMAGE,
+  TRIP_SHEET_PDF,
+  TRIP_SHEET_SAMPLE_IMAGE,
+  TRIP_SHEET_SAMPLE_ROWS
+} from "../lib/blog.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "getzugee.com";
+
+// A4 at 96 CSS px per inch. Screenshots are taken at twice that, then scaled to TEMPLATE_IMAGE_SIZE.
+const A4 = { width: 794, height: 1123 };
+
+const BROWSERS = [
+  process.env.BROWSER_PATH,
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium"
+].filter(Boolean);
+const browser = BROWSERS.find((p) => fs.existsSync(p));
+if (!browser) {
+  console.error("No Edge or Chrome found. Set BROWSER_PATH to a Chromium-based browser.");
+  process.exit(1);
+}
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const CSS = `
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #0f172a; font-family: "Segoe UI", Arial, sans-serif; }
+  .page { width: ${A4.width}px; min-height: ${A4.height}px; padding: 40px 48px 32px; display: flex; flex-direction: column; }
+  .page.landscape { width: ${A4.height}px; min-height: ${A4.width}px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: #475569; margin: 0 0 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid #94a3b8; padding: 0 10px; height: 31px; text-align: left; vertical-align: middle; }
+  thead th { background: #e2e8f0; font-weight: 700; }
+  tbody th { font-weight: 500; width: 42%; }
+  tbody th.bold, td.bold { font-weight: 700; }
+  td.filled { color: #0e7490; font-weight: 600; }
+  .grid td, .grid th { height: 30px; }
+  /* A landscape page is only 794px tall: tighter rows keep the whole log sheet on one page. */
+  .landscape { padding: 28px 40px 22px; }
+  .landscape th, .landscape td { height: 25px; font-size: 13px; }
+  .landscape .sub { margin-bottom: 12px; }
+  .pairs { margin-bottom: 14px; }
+  .pairs th { width: 26%; }
+  .foot { margin-top: auto; padding-top: 14px; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; }
+`;
+
+function page({ title, sub, body, landscape = false, footNote }) {
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+<style>@page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 0; }${CSS}</style></head>
+<body><div class="page${landscape ? " landscape" : ""}">
+<h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p>
+${body}
+<div class="foot"><span>${esc(footNote)}</span><span>Free template from ZUGEE · ${SITE}</span></div>
+</div></body></html>`;
+}
+
+/** Field | Entry form; `rows` are { label, bold } (blank) or { cells: [label, value], bold } (filled). */
+function formTable(rows, entryHeading = "Entry") {
+  const body = rows
+    .map((row) => {
+      const [label, value] = row.cells || [row.label, ""];
+      const bold = row.bold ? ' class="bold"' : "";
+      return `<tr><th scope="row"${bold}>${esc(label)}</th><td class="${value ? "filled" : ""}${row.bold ? " bold" : ""}">${esc(value)}</td></tr>`;
+    })
+    .join("");
+  return `<table><thead><tr><th scope="col">Field</th><th scope="col">${esc(entryHeading)}</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function gridTable(grid) {
+  const pairs = (labels) =>
+    `<table class="pairs"><tbody>${labels.map((l) => `<tr><th scope="row">${esc(l)}</th><td></td></tr>`).join("")}</tbody></table>`;
+  const head = grid.columns.map((c) => `<th scope="col">${esc(c.label)}</th>`).join("");
+  const line = `<tr>${grid.columns.map(() => "<td></td>").join("")}</tr>`;
+  return `${pairs(grid.above)}<table class="grid"><thead><tr>${head}</tr></thead><tbody>${line.repeat(grid.lines)}</tbody></table><div style="height:14px"></div>${pairs(grid.below)}`;
+}
+
+const DOCUMENTS = [
+  {
+    name: "trip-sheet",
+    pdf: TRIP_SHEET_PDF,
+    image: TRIP_SHEET_IMAGE,
+    html: page({
+      title: "Trip Sheet",
+      sub: "One trip by one vehicle. Fill in during the trip; the office checks it against the receipts.",
+      body: formTable(TRIP_SHEET_FIELDS),
+      footNote: "Number every sheet in sequence."
+    })
+  },
+  {
+    name: "trip-sheet-sample",
+    image: TRIP_SHEET_SAMPLE_IMAGE,
+    html: page({
+      title: "Trip Sheet: filled-in sample",
+      sub: "Salem → Chennai → Salem round trip. Example figures for illustration only.",
+      body: formTable(TRIP_SHEET_SAMPLE_ROWS, "Entry (example)"),
+      footNote: "The vehicle number is a placeholder."
+    })
+  },
+  {
+    name: "cab-duty-slip",
+    pdf: CAB_DUTY_SLIP_PDF,
+    html: page({
+      title: "Cab Duty Slip",
+      sub: "Trip sheet for a cab, taxi or tourist vehicle. Record km and time from garage out to garage in.",
+      body: formTable(CAB_TRIP_SHEET_FIELDS),
+      footNote: "Get the guest's signature at the end of the duty."
+    })
+  },
+  {
+    name: "daily-trip-sheet",
+    pdf: DAILY_TRIP_SHEET_PDF,
+    landscape: true,
+    html: page({
+      title: "Daily Trip Sheet",
+      sub: "One sheet per vehicle per day, one line per run.",
+      body: gridTable(DAILY_TRIP_SHEET),
+      landscape: true,
+      footNote: "Attach the day's diesel slip."
+    })
+  },
+  {
+    name: "patient-registration-form",
+    pdf: PATIENT_REGISTRATION_PDF,
+    image: PATIENT_REGISTRATION_IMAGE,
+    html: page({
+      title: "Patient Registration Form",
+      sub: "Fill in at the first visit. Search by mobile number first, so a returning patient keeps one UHID.",
+      body: formTable(PATIENT_REGISTRATION_FIELDS),
+      footNote: "Keep filled forms in a locked cupboard."
+    })
+  }
+];
+
+const work = fs.mkdtempSync(path.join(os.tmpdir(), "zugee-templates-"));
+const run = (args) => execFileSync(browser, ["--headless=new", "--disable-gpu", "--hide-scrollbars", ...args], { stdio: "ignore" });
+
+for (const doc of DOCUMENTS) {
+  const htmlFile = path.join(work, `${doc.name}.html`);
+  fs.writeFileSync(htmlFile, doc.html);
+  const url = pathToFileURL(htmlFile).href;
+
+  if (doc.pdf) {
+    const out = path.join(ROOT, "public", doc.pdf);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    run(["--no-pdf-header-footer", `--print-to-pdf=${out}`, url]);
+    console.log(`Wrote ${path.relative(ROOT, out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
+  }
+
+  if (doc.image) {
+    const png = path.join(work, `${doc.name}.png`);
+    run([`--window-size=${A4.width},${A4.height}`, "--force-device-scale-factor=2", `--screenshot=${png}`, url]);
+    const out = path.join(ROOT, "public", doc.image);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    await sharp(png)
+      .resize(TEMPLATE_IMAGE_SIZE.width, TEMPLATE_IMAGE_SIZE.height, { fit: "cover", position: "top" })
+      .webp({ quality: 80 })
+      .toFile(out);
+    console.log(`Wrote ${path.relative(ROOT, out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
+  }
+}
+
+fs.rmSync(work, { recursive: true, force: true });

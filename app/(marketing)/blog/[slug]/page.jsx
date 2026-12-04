@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import PostBody from "@/components/blog/PostBody";
 import PostCard from "@/components/blog/PostCard";
-import { formatPostDate, getPost, postHeadings, postPageSchema, postPath, publishedPosts } from "@/lib/blog";
+import { formatPostDate, getPost, postHeadings, postPageSchema, postPath, publishedPosts, relatedPosts } from "@/lib/blog";
 import { PRODUCTS, productPagePath } from "@/lib/products";
 import { serializeJsonLd } from "@/lib/structured-data";
 import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }) {
   const headings = postHeadings(post);
   const product = PRODUCTS.find((p) => p.pageSlug === post.relatedProductSlug);
   const productPath = productPagePath(product);
-  const related = publishedPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = relatedPosts(post);
 
   return (
     <>

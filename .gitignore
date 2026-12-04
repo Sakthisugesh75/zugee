@@ -46,3 +46,8 @@ next-env.d.ts
 
 # Claude Code: personal settings (claude-seo plugin, local profile)
 .claude/settings.local.json
+# claude-seo skills and agents, installed locally from C:/Users/Mani/.claude-seo-app (v2.7.1)
+.claude/skills/seo/
+.claude/skills/seo-*/
+.claude/agents/seo-*.md
+seo-reports/

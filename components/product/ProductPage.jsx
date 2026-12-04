@@ -4,9 +4,10 @@
 // Copy comes from lib/product-pages.js, product facts from lib/products.js, colours and icon from
 // lib/product-accents.js. Styling reuses the homepage's tokens, cards and section patterns.
 //
-// Sections, in order: breadcrumb, hero (with an illustrative sample card), problem vs solution,
+// Sections, in order: breadcrumb, hero (with an illustrative sample card), at a glance, problem vs solution,
 // features (#features), demo call-out, how it works, who it's for, 14-day setup, extra sections
-// (if any), FAQ (#faq), demo form (#demo), related products. The footer comes from the layout.
+// (if any), FAQ (#faq), demo form (#demo), blog guides (if any), related products. The footer comes
+// from the layout.
 //
 // No product screenshots (founder, 2026-10-10). The hero card is built in code from made-up sample
 // rows, in the style of the homepage's "Sample dashboard view — illustrative data only" card.
@@ -64,6 +65,9 @@ import {
 import ContactSection from "@/components/home/ContactSection";
 import FAQSection from "@/components/home/FAQSection";
 import ProductCard from "@/components/product/ProductCard";
+import PostCard from "@/components/blog/PostCard";
+import { postsForProduct } from "@/lib/blog";
+import { productAtAGlance } from "@/lib/product-pages";
 import { getAccent } from "@/lib/product-accents";
 import { DEMO_FORM_BUSINESS_TYPES, PRODUCTS, productFullName } from "@/lib/products";
 
@@ -161,6 +165,8 @@ function SampleCard({ product, rows, accent }) {
 export default function ProductPage({ product, page }) {
   const { accent, accent2, glow, icon: ProductIcon } = getAccent(product.slug);
   const ink = accentText(accent);
+  const guides = postsForProduct(product.pageSlug);
+  const glance = productAtAGlance({ product, page });
 
   return (
     <>
@@ -239,6 +245,26 @@ export default function ProductPage({ product, page }) {
 
             <SampleCard product={product} rows={page.sampleRows} accent={accent} />
           </div>
+        </div>
+      </section>
+
+      {/* ================= AT A GLANCE ================= */}
+      {/* A direct answer to "what is this product?" that snippets and AI answers can quote (lib/product-pages.js). */}
+      <section aria-labelledby="at-a-glance-heading" className="py-16 sm:py-20 bg-canvas border-b border-ink/[0.06]">
+        <div className="w-full max-w-4xl mx-auto px-4 sm:px-6">
+          <p className={EYEBROW}>At a glance</p>
+          <h2 id="at-a-glance-heading" className={`${H2} mb-5`}>
+            What is {product.name}?
+          </h2>
+          <p className="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">{glance.answer}</p>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 m-0">
+            {glance.facts.map((fact) => (
+              <div key={fact.label} className="p-4 sm:p-5 rounded-2xl bg-card border border-line shadow-card">
+                <dt className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-1.5">{fact.label}</dt>
+                <dd className="m-0 text-base text-slate-300 leading-relaxed">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -480,6 +506,23 @@ export default function ProductPage({ product, page }) {
           intro={`Tell us about your business. We'll call or WhatsApp you to fix a time and show you ${product.name} working, with your own examples.`}
         />
       </div>
+
+      {/* ================= GUIDES ================= */}
+      {/* Blog posts written for this product's customers (each post's CTA points back here). */}
+      {guides.length > 0 && (
+        <section className="py-20 sm:py-24 bg-canvas border-b border-ink/[0.06]">
+          <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+            <SectionHeader eyebrow="From the ZUGEE blog" title="Free guides and templates" />
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 list-none p-0 m-0">
+              {guides.map((post) => (
+                <li key={post.slug}>
+                  <PostCard post={post} headingLevel="h3" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ================= RELATED PRODUCTS ================= */}
       <section className="py-20 sm:py-24 bg-canvas-alt border-b border-ink/[0.06]">
