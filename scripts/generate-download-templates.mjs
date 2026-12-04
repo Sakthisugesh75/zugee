@@ -1,42 +1,54 @@
-// scripts/generate-trip-sheet-template.mjs
-// Writes public/downloads/trip-sheet-template.xlsx: the blog's trip sheet template as a printable
-// Excel sheet. No dependencies: an .xlsx is a zip of XML files, so this builds a minimal OOXML
-// package and zips it with node's zlib. The fields come from lib/blog.js, so the download always
-// matches the table on /blog/trip-sheet-format.
+// scripts/generate-download-templates.mjs
+// Writes the blog's printable Excel templates to public/downloads/: the trip sheet
+// (/blog/trip-sheet-format) and the patient registration form (/blog/patient-registration-form-format).
+// No dependencies: an .xlsx is a zip of XML files, so this builds a minimal OOXML package and zips it
+// with node's zlib. The fields come from lib/blog.js, so each download always matches its post's table.
 //
-// Run: node scripts/generate-trip-sheet-template.mjs
+// Run: node scripts/generate-download-templates.mjs
 
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { TRIP_SHEET_FIELDS } from "../lib/blog.js";
+import {
+  PATIENT_REGISTRATION_DOWNLOAD,
+  PATIENT_REGISTRATION_FIELDS,
+  TRIP_SHEET_DOWNLOAD,
+  TRIP_SHEET_FIELDS
+} from "../lib/blog.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "public", "downloads", "trip-sheet-template.xlsx");
+
+// created: the date stamped in the file's properties, fixed so each file is byte-identical on every run.
+const TEMPLATES = [
+  { title: "Trip Sheet", fields: TRIP_SHEET_FIELDS, href: TRIP_SHEET_DOWNLOAD, created: "2026-10-31" },
+  { title: "Patient Registration Form", fields: PATIENT_REGISTRATION_FIELDS, href: PATIENT_REGISTRATION_DOWNLOAD, created: "2026-12-04" }
+];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
-// ---------- Sheet ----------
-// Row 1: title (merged A1:B1). Row 2: header. Rows 3..: one per field.
-// Styles (cellXfs index): 1 title, 2 header, 3 field, 4 bold field, 5 entry cell.
-const cell = (ref, text, style) =>
-  text === null
-    ? `<c r="${ref}" s="${style}"/>`
-    : `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${esc(text)}</t></is></c>`;
+/** The OOXML parts of one printable two-column template: a title row, a header row, one row per field. */
+function templateFiles({ title, fields, created }) {
+  // ---------- Sheet ----------
+  // Row 1: title (merged A1:B1). Row 2: header. Rows 3..: one per field.
+  // Styles (cellXfs index): 1 title, 2 header, 3 field, 4 bold field, 5 entry cell.
+  const cell = (ref, text, style) =>
+    text === null
+      ? `<c r="${ref}" s="${style}"/>`
+      : `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${esc(text)}</t></is></c>`;
 
-const rows = [
-  `<row r="1" ht="30" customHeight="1">${cell("A1", "Trip Sheet", 1)}${cell("B1", null, 1)}</row>`,
-  `<row r="2" ht="22" customHeight="1">${cell("A2", "Field", 2)}${cell("B2", "Entry", 2)}</row>`,
-  ...TRIP_SHEET_FIELDS.map((field, i) => {
-    const r = i + 3;
-    return `<row r="${r}" ht="24" customHeight="1">${cell(`A${r}`, field.label, field.bold ? 4 : 3)}${cell(`B${r}`, null, 5)}</row>`;
-  })
-];
-const lastRow = TRIP_SHEET_FIELDS.length + 2;
+  const rows = [
+    `<row r="1" ht="30" customHeight="1">${cell("A1", title, 1)}${cell("B1", null, 1)}</row>`,
+    `<row r="2" ht="22" customHeight="1">${cell("A2", "Field", 2)}${cell("B2", "Entry", 2)}</row>`,
+    ...fields.map((field, i) => {
+      const r = i + 3;
+      return `<row r="${r}" ht="24" customHeight="1">${cell(`A${r}`, field.label, field.bold ? 4 : 3)}${cell(`B${r}`, null, 5)}</row>`;
+    })
+  ];
+  const lastRow = fields.length + 2;
 
-const sheet = `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  const sheet = `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
 <dimension ref="A1:B${lastRow}"/>
 <sheetViews><sheetView workbookViewId="0" showGridLines="1"><selection activeCell="B3" sqref="B3"/></sheetView></sheetViews>
@@ -49,7 +61,7 @@ const sheet = `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreads
 <pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>
 </worksheet>`;
 
-const styles = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  const styles = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <fonts count="3">
 <font><sz val="11"/><name val="Calibri"/><family val="2"/></font>
 <font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>
@@ -76,14 +88,14 @@ const styles = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/sprea
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 
-const workbook = `${XML}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  const workbook = `${XML}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <bookViews><workbookView/></bookViews>
-<sheets><sheet name="Trip Sheet" sheetId="1" r:id="rId1"/></sheets>
-<definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'Trip Sheet'!$A$1:$B$${lastRow}</definedName></definedNames>
+<sheets><sheet name="${title}" sheetId="1" r:id="rId1"/></sheets>
+<definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'${title}'!$A$1:$B$${lastRow}</definedName></definedNames>
 </workbook>`;
 
-const files = {
-  "[Content_Types].xml": `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  const files = {
+    "[Content_Types].xml": `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
 <Default Extension="xml" ContentType="application/xml"/>
 <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
@@ -92,25 +104,27 @@ const files = {
 <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
 <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 </Types>`,
-  "_rels/.rels": `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    "_rels/.rels": `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
 <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
 </Relationships>`,
-  "docProps/core.xml": `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<dc:title>Trip Sheet Template</dc:title><dc:creator>ZUGEE</dc:creator>
-<dcterms:created xsi:type="dcterms:W3CDTF">2026-10-31T00:00:00Z</dcterms:created>
-<dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-31T00:00:00Z</dcterms:modified>
+    "docProps/core.xml": `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dc:title>${title} Template</dc:title><dc:creator>ZUGEE</dc:creator>
+<dcterms:created xsi:type="dcterms:W3CDTF">${created}T00:00:00Z</dcterms:created>
+<dcterms:modified xsi:type="dcterms:W3CDTF">${created}T00:00:00Z</dcterms:modified>
 </cp:coreProperties>`,
-  "docProps/app.xml": `${XML}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>ZUGEE</Application></Properties>`,
-  "xl/workbook.xml": workbook,
-  "xl/_rels/workbook.xml.rels": `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    "docProps/app.xml": `${XML}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>ZUGEE</Application></Properties>`,
+    "xl/workbook.xml": workbook,
+    "xl/_rels/workbook.xml.rels": `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
 </Relationships>`,
-  "xl/styles.xml": styles,
-  "xl/worksheets/sheet1.xml": sheet
-};
+    "xl/styles.xml": styles,
+    "xl/worksheets/sheet1.xml": sheet
+  };
+  return files;
+}
 
 // ---------- Zip writer (deflate, no data descriptors) ----------
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -179,6 +193,9 @@ function zip(entries) {
   return Buffer.concat([...locals, centralDir, end]);
 }
 
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, zip(files));
-console.log(`Wrote ${path.relative(ROOT, OUT)} (${TRIP_SHEET_FIELDS.length} fields)`);
+for (const template of TEMPLATES) {
+  const out = path.join(ROOT, "public", template.href);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, zip(templateFiles(template)));
+  console.log(`Wrote ${path.relative(ROOT, out)} (${template.fields.length} fields)`);
+}

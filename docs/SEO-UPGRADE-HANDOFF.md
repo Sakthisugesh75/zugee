@@ -42,7 +42,7 @@ All phases are built on `feat/seo-upgrade`. `npm test` passes (198/198), `npm ru
 - **Redirects:** `getzugee.com` → `www.getzugee.com` in `next.config.mjs`. Vercel already handles http → https. Next.js removes trailing slashes. These redirects are 308, the permanent equivalent of 301.
 - **New pages:** /pricing, /about, /blog, /blog/trip-sheet-format and /case-studies (template only).
 - **Downloads and scripts:**
-  - `public/downloads/trip-sheet-template.xlsx` (A4, print-ready). Rebuild with `node scripts/generate-trip-sheet-template.mjs`.
+  - `public/downloads/trip-sheet-template.xlsx` (A4, print-ready). Rebuild with `node scripts/generate-download-templates.mjs`.
   - Share images: `npm run og:generate`.
 
 ### Checked locally (production build, `next start`)

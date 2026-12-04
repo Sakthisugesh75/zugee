@@ -127,7 +127,7 @@ test("helpers: getPost and publishedPosts", () => {
 
 test("the trip sheet Excel template exists in public/downloads", () => {
   const file = path.join(process.cwd(), "public", TRIP_SHEET_DOWNLOAD);
-  assert.ok(fs.existsSync(file), `${file} is missing; run node scripts/generate-trip-sheet-template.mjs`);
+  assert.ok(fs.existsSync(file), `${file} is missing; run node scripts/generate-download-templates.mjs`);
   // An .xlsx is a zip: it starts with the local file header signature "PK\x03\x04".
   assert.equal(fs.readFileSync(file).subarray(0, 4).toString("binary"), "PK\x03\x04");
   for (const post of BLOG_POSTS) {

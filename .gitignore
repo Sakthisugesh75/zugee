@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Review screenshots: kept locally, not committed
 /docs/review/
+
+# Claude Code: personal settings (claude-seo plugin, local profile)
+.claude/settings.local.json

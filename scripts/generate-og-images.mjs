@@ -142,6 +142,12 @@ const BLOG = [
     title: 'Fleet Management Software',
     subtitle: "A buyer's guide for Indian transport businesses",
   },
+  {
+    file: 'blog-patient-registration-form-format.jpg',
+    chip: 'Healthcare',
+    title: 'Patient Registration Form',
+    subtitle: 'Free template for clinics and hospitals',
+  },
 ];
 for (const { file, ...spec } of BLOG) await render(spec, file);
 
