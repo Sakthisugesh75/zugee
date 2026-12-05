@@ -47,6 +47,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/manufacturing-erp", destination: "/garment-manufacturing-erp", permanent: true },
+      // Blog URLs name no other company's brand (owner, 2026-12-05).
+      { source: "/blog/vyapar-mybillbook-alternative", destination: "/blog/gst-billing-app-alternatives", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "zugee.in" }],

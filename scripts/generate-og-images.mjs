@@ -149,7 +149,7 @@ const BLOG = [
     subtitle: 'Free template for clinics and hospitals',
   },
   {
-    file: 'blog-vyapar-mybillbook-alternative.jpg',
+    file: 'blog-gst-billing-app-alternatives.jpg',
     chip: 'Business Software',
     title: 'Vyapar vs myBillBook',
     subtitle: 'And when you need more than billing',

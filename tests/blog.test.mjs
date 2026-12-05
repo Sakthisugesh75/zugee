@@ -258,8 +258,22 @@ test("sources blocks cite https pages, and a post that names competitors cites i
       for (const item of block.items) assert.match(item.href, /^https:\/\//, `${post.slug}: ${item.href}`);
     }
   }
-  const comparison = getPost("vyapar-mybillbook-alternative");
+  const comparison = getPost("gst-billing-app-alternatives");
   assert.ok(comparison.blocks.some((b) => b.type === "sources"), "comparison post must list its sources");
   // The comparison must say what ZUGEE Omni doesn't do, not only what it does.
   assert.ok(postHeadings(comparison).some((h) => h.id === "what-zugee-omni-does-not-do"));
+});
+
+test("blog URLs never name another company's brand, and the renamed comparison URL redirects", () => {
+  // Owner rule (2026-12-05): other brands may be named in a post's text, never in its URL.
+  const OTHER_BRANDS = /vyapar|mybillbook|tally|zoho|marg|busy/i;
+  for (const post of BLOG_POSTS) {
+    assert.ok(!OTHER_BRANDS.test(post.slug), `${post.slug}: URL names another brand`);
+    assert.ok(!OTHER_BRANDS.test(post.ogImage), `${post.slug}: image URL names another brand`);
+  }
+  const config = fs.readFileSync(path.join(process.cwd(), "next.config.mjs"), "utf8");
+  assert.match(
+    config,
+    /source: "\/blog\/vyapar-mybillbook-alternative", destination: "\/blog\/gst-billing-app-alternatives", permanent: true/
+  );
 });
