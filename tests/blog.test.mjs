@@ -8,6 +8,7 @@ import path from "node:path";
 import {
   BLOG_POSTS,
   TRIP_SHEET_DOWNLOAD,
+  blogIndexSchema,
   articleSchema,
   blogBreadcrumbSchema,
   getPost,
@@ -276,4 +277,14 @@ test("blog URLs never name another company's brand, and the renamed comparison U
     config,
     /source: "\/blog\/vyapar-mybillbook-alternative", destination: "\/blog\/gst-billing-app-alternatives", permanent: true/
   );
+});
+
+test("the blog list's CollectionPage lists every published post in order", () => {
+  const [page, crumbs] = blogIndexSchema(SITE)["@graph"];
+  assert.equal(page["@type"], "CollectionPage");
+  assert.deepEqual(
+    page.mainEntity.itemListElement.map((item) => item.url),
+    publishedPosts().map((post) => `${SITE}${postPath(post)}`)
+  );
+  assert.deepEqual(crumbs.itemListElement.map((c) => c.name), ["Home", "Blog"]);
 });

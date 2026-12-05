@@ -149,6 +149,12 @@ const BLOG = [
     subtitle: 'Free template for clinics and hospitals',
   },
   {
+    file: 'blog-pg-rent-receipt-format.jpg',
+    chip: 'PG & Hostels',
+    title: 'PG Rent Receipt Format',
+    subtitle: 'Free template and monthly rent register',
+  },
+  {
     file: 'blog-gst-billing-app-alternatives.jpg',
     chip: 'Business Software',
     title: 'Vyapar vs myBillBook',
@@ -156,5 +162,8 @@ const BLOG = [
   },
 ];
 for (const { file, ...spec } of BLOG) await render(spec, file);
+
+// Free tools (/tools/*).
+await render({ chip: 'Free tool', title: 'GST Calculator', subtitle: 'CGST, SGST and IGST for your invoice' }, 'tool-gst-calculator.jpg');
 
 console.log(`\nDone: ${products.length + BLOG.length} images in public/og/`);

@@ -21,6 +21,11 @@ import {
   PATIENT_REGISTRATION_FIELDS,
   PATIENT_REGISTRATION_IMAGE,
   PATIENT_REGISTRATION_PDF,
+  PG_RENT_RECEIPT_FIELDS,
+  PG_RENT_RECEIPT_IMAGE,
+  PG_RENT_RECEIPT_PDF,
+  PG_RENT_REGISTER,
+  PG_RENT_REGISTER_PDF,
   TEMPLATE_IMAGE_SIZE,
   TRIP_SHEET_FIELDS,
   TRIP_SHEET_IMAGE,
@@ -158,6 +163,29 @@ const DOCUMENTS = [
       sub: "Fill in at the first visit. Search by mobile number first, so a returning patient keeps one UHID.",
       body: formTable(PATIENT_REGISTRATION_FIELDS),
       footNote: "Keep filled forms in a locked cupboard."
+    })
+  },
+  {
+    name: "pg-rent-receipt",
+    pdf: PG_RENT_RECEIPT_PDF,
+    image: PG_RENT_RECEIPT_IMAGE,
+    html: page({
+      title: "PG Rent Receipt",
+      sub: "Give one for every payment, including part payments. Number receipts in sequence.",
+      body: formTable(PG_RENT_RECEIPT_FIELDS),
+      footNote: "Keep a copy for your rent register."
+    })
+  },
+  {
+    name: "pg-rent-register",
+    pdf: PG_RENT_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "PG Rent Register",
+      sub: "One sheet per month, one line per bed, filled or vacant.",
+      body: gridTable(PG_RENT_REGISTER),
+      landscape: true,
+      footNote: "Write each payment in on the day it comes in."
     })
   }
 ];

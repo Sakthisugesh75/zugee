@@ -1,7 +1,7 @@
 // scripts/generate-download-templates.mjs
 // Writes the blog's printable Excel templates to public/downloads/: the trip sheet, cab duty slip and
-// daily trip sheet (/blog/trip-sheet-format) and the patient registration form
-// (/blog/patient-registration-form-format).
+// daily trip sheet (/blog/trip-sheet-format), the patient registration form
+// (/blog/patient-registration-form-format) and the PG rent receipt and register (/blog/pg-rent-receipt-format).
 // No dependencies: an .xlsx is a zip of XML files, so this builds a minimal OOXML package and zips it
 // with node's zlib. The fields come from lib/blog.js, so each download always matches its post's table.
 //
@@ -18,6 +18,10 @@ import {
   DAILY_TRIP_SHEET_DOWNLOAD,
   PATIENT_REGISTRATION_DOWNLOAD,
   PATIENT_REGISTRATION_FIELDS,
+  PG_RENT_RECEIPT_DOWNLOAD,
+  PG_RENT_RECEIPT_FIELDS,
+  PG_RENT_REGISTER,
+  PG_RENT_REGISTER_DOWNLOAD,
   TRIP_SHEET_DOWNLOAD,
   TRIP_SHEET_FIELDS
 } from "../lib/blog.js";
@@ -30,7 +34,9 @@ const TEMPLATES = [
   { title: "Trip Sheet", fields: TRIP_SHEET_FIELDS, href: TRIP_SHEET_DOWNLOAD, created: "2026-10-31" },
   { title: "Cab Duty Slip", fields: CAB_TRIP_SHEET_FIELDS, href: CAB_DUTY_SLIP_DOWNLOAD, created: "2026-12-04" },
   { title: "Daily Trip Sheet", grid: DAILY_TRIP_SHEET, href: DAILY_TRIP_SHEET_DOWNLOAD, created: "2026-12-04" },
-  { title: "Patient Registration Form", fields: PATIENT_REGISTRATION_FIELDS, href: PATIENT_REGISTRATION_DOWNLOAD, created: "2026-12-04" }
+  { title: "Patient Registration Form", fields: PATIENT_REGISTRATION_FIELDS, href: PATIENT_REGISTRATION_DOWNLOAD, created: "2026-12-04" },
+  { title: "PG Rent Receipt", fields: PG_RENT_RECEIPT_FIELDS, href: PG_RENT_RECEIPT_DOWNLOAD, created: "2026-12-05" },
+  { title: "PG Rent Register", grid: PG_RENT_REGISTER, href: PG_RENT_REGISTER_DOWNLOAD, created: "2026-12-05" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

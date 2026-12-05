@@ -3,7 +3,8 @@
 
 import Link from "next/link";
 import PostCard from "@/components/blog/PostCard";
-import { publishedPosts } from "@/lib/blog";
+import { blogIndexSchema, publishedPosts } from "@/lib/blog";
+import { serializeJsonLd } from "@/lib/structured-data";
 import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
 
 const TITLE = "Blog | Guides for Indian Small Businesses by ZUGEE";
@@ -32,6 +33,7 @@ export default function BlogPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogIndexSchema()) }} />
       <section className="relative pt-28 pb-14 md:pt-36 md:pb-16 overflow-hidden bg-canvas light-mesh border-b border-ink/[0.06]">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-cyan-500/[0.07] rounded-full ambient-glow lg:blur-[180px]" />

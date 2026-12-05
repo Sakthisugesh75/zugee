@@ -61,13 +61,27 @@ const DIFFERENCES = [
   }
 ];
 
-function breadcrumbSchema(siteUrl = getSiteUrl()) {
+/** AboutPage (about the Organization, defined in the root layout) and the visible breadcrumb. */
+function aboutPageSchema(siteUrl = getSiteUrl()) {
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name: "About", item: `${siteUrl}/about` }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${siteUrl}/about#webpage`,
+        url: `${siteUrl}/about`,
+        name: "About ZUGEE",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        inLanguage: "en-IN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: `${siteUrl}/about` }
+        ]
+      }
     ]
   };
 }
@@ -82,7 +96,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutPageSchema()) }} />
 
       <PageIntro crumbs={[{ label: "Home", href: "/" }, { label: "About" }]} eyebrow="Our company" title="About ZUGEE" />
 
