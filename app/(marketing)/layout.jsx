@@ -4,8 +4,7 @@
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ChatWidget from "@/components/chat/ChatWidget";
-import FestiveGreeting from "@/components/layout/FestiveGreeting";
+import DeferredExtras from "@/components/layout/DeferredExtras";
 
 export default function MarketingLayout({ children }) {
   return (
@@ -13,10 +12,9 @@ export default function MarketingLayout({ children }) {
       <Navbar />
       <main id="main-content" className="flex-1">{children}</main>
       <Footer />
-      {/* "Ask Tutu" assistant on every public page. In the layout, so a chat survives page changes. */}
-      <ChatWidget />
-      {/* Festival wishes (Diwali…), once per visitor, only during the dates in lib/festive.js. */}
-      <FestiveGreeting />
+      {/* "Ask Tutu" assistant on every public page, and festival wishes during the dates in
+          lib/festive.js. Loaded after the page is idle; in the layout, so a chat survives page changes. */}
+      <DeferredExtras />
     </div>
   );
 }

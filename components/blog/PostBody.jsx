@@ -214,6 +214,22 @@ function Block({ block }) {
           </div>
         </section>
       );
+    case "sources":
+      return (
+        <aside aria-label={block.text} className="mt-10 pt-5 border-t border-line">
+          <p className="text-sm font-bold text-slate-300 mb-2">{block.text}</p>
+          <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400 marker:text-slate-500 m-0">
+            {block.items.map((item) => (
+              <li key={item.href}>
+                {/* Sources are cited, not endorsed: nofollow, and they open in a new tab. */}
+                <a href={item.href} target="_blank" rel="nofollow noopener noreferrer" className="text-cyan-400 hover:underline break-all">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      );
     default:
       return null;
   }

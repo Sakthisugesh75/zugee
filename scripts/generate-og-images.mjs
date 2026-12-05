@@ -148,6 +148,12 @@ const BLOG = [
     title: 'Patient Registration Form',
     subtitle: 'Free template for clinics and hospitals',
   },
+  {
+    file: 'blog-vyapar-mybillbook-alternative.jpg',
+    chip: 'Business Software',
+    title: 'Vyapar vs myBillBook',
+    subtitle: 'And when you need more than billing',
+  },
 ];
 for (const { file, ...spec } of BLOG) await render(spec, file);
 

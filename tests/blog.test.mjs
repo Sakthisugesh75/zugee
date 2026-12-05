@@ -250,3 +250,16 @@ test("template images and PDFs exist, with alt text and the declared size", asyn
     }
   }
 });
+
+test("sources blocks cite https pages, and a post that names competitors cites its sources", () => {
+  for (const post of BLOG_POSTS) {
+    for (const block of post.blocks.filter((b) => b.type === "sources")) {
+      assert.ok(block.items.length > 0, `${post.slug}: empty sources`);
+      for (const item of block.items) assert.match(item.href, /^https:\/\//, `${post.slug}: ${item.href}`);
+    }
+  }
+  const comparison = getPost("vyapar-mybillbook-alternative");
+  assert.ok(comparison.blocks.some((b) => b.type === "sources"), "comparison post must list its sources");
+  // The comparison must say what ZUGEE Omni doesn't do, not only what it does.
+  assert.ok(postHeadings(comparison).some((h) => h.id === "what-zugee-omni-does-not-do"));
+});
