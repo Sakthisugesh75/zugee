@@ -165,5 +165,6 @@ for (const { file, ...spec } of BLOG) await render(spec, file);
 
 // Free tools (/tools/*).
 await render({ chip: 'Free tool', title: 'GST Calculator', subtitle: 'CGST, SGST and IGST for your invoice' }, 'tool-gst-calculator.jpg');
+await render({ chip: 'Free tool', title: 'Truck Trip Profit', subtitle: 'Real profit after diesel, tolls, tyres and EMI' }, 'tool-truck-trip-profit-calculator.jpg');
 
 console.log(`\nDone: ${products.length + BLOG.length} images in public/og/`);

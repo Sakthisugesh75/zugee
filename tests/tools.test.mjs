@@ -39,5 +39,26 @@ test("the rate box suggests rates but the page says to check the current rate", 
 test("the calculator page is in the sitemap and the footer", () => {
   const read = (p) => fs.readFileSync(path.join(import.meta.dirname, "..", p), "utf8");
   assert.match(read("app/sitemap.js"), /GST_TOOL_PATH/);
-  assert.match(read("components/layout/Footer.jsx"), /href: "\/tools\/gst-calculator"/);
+  assert.match(read("components/layout/Footer.jsx"), /href: "\/tools"/);
+});
+
+test("truck tool: copy fits search results, schema has a 3-level breadcrumb, and every listed tool has a page", async () => {
+  const { TRUCK_TOOL, truckToolSchema, TOOLS } = await import("../lib/tools.js");
+  assert.ok(TRUCK_TOOL.title.length <= 70);
+  assert.ok(TRUCK_TOOL.description.length >= 120 && TRUCK_TOOL.description.length <= 160, `${TRUCK_TOOL.description.length}`);
+  const crumbs = truckToolSchema(SITE)["@graph"][1].itemListElement.map((c) => c.name);
+  assert.deepEqual(crumbs, ["Home", "Free tools", "Truck trip profit calculator"]);
+  for (const tool of TOOLS) {
+    const page = path.join(import.meta.dirname, "..", "app", "(marketing)", ...tool.path.split("/").filter(Boolean), "page.jsx");
+    assert.ok(fs.existsSync(page), `${tool.path} has no page`);
+  }
+});
+
+test("posts only embed tools that exist", async () => {
+  const { BLOG_POSTS, POST_TOOL_PATHS } = await import("../lib/blog.js");
+  for (const post of BLOG_POSTS) {
+    for (const block of post.blocks.filter((b) => b.type === "tool")) {
+      assert.ok(POST_TOOL_PATHS[block.tool], `${post.slug}: unknown tool ${block.tool}`);
+    }
+  }
 });

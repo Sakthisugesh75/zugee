@@ -4,6 +4,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, FileText } from "lucide-react";
+import TruckProfitCalculator from "@/components/tools/TruckProfitCalculator";
+
+// Interactive tools a post can embed with { type: "tool", tool }. Their pages: lib/blog.js POST_TOOL_PATHS.
+const TOOLS = { "truck-trip-profit": TruckProfitCalculator };
 
 const H2 = "scroll-mt-28 text-2xl sm:text-3xl font-extrabold text-fg tracking-tight leading-tight mt-12 mb-4";
 const H3 = "text-lg sm:text-xl font-bold text-fg mt-8 mb-3";
@@ -214,6 +218,14 @@ function Block({ block }) {
           </div>
         </section>
       );
+    case "tool": {
+      const Tool = TOOLS[block.tool];
+      return Tool ? (
+        <div className="my-8 -mx-4 sm:mx-0">
+          <Tool compact />
+        </div>
+      ) : null;
+    }
     case "sources":
       return (
         <aside aria-label={block.text} className="mt-10 pt-5 border-t border-line">

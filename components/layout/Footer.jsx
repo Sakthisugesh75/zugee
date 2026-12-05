@@ -24,7 +24,7 @@ const SITE_LINKS = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "GST calculator", href: "/tools/gst-calculator" },
+  { label: "Free tools", href: "/tools" },
   { label: "FAQ", targetId: "faq" },
   { label: "Book a demo", targetId: "contact" }
 ];

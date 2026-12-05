@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { productPages } from "@/lib/product-pages";
 import { publishedPosts, postPath } from "@/lib/blog";
 import { LEGAL_DRAFT, LEGAL_LAST_UPDATED_ISO, LEGAL_PAGES } from "@/lib/legal";
-import { GST_TOOL_PATH, GST_TOOL_UPDATED } from "@/lib/tools";
+import { GST_TOOL_PATH, GST_TOOL_UPDATED, TOOLS_PATH, TRUCK_TOOL_PATH, TRUCK_TOOL_UPDATED } from "@/lib/tools";
 
 // Bump when the homepage content changes. A fixed date (not new Date()) keeps lastModified
 // meaningful: search engines stop trusting lastmod on sites where it changes on every build.
@@ -54,6 +54,18 @@ export default function sitemap() {
       lastModified: ABOUT_PAGE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.6
+    },
+    {
+      url: `${SITE_URL}${TOOLS_PATH}`,
+      lastModified: TRUCK_TOOL_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.6
+    },
+    {
+      url: `${SITE_URL}${TRUCK_TOOL_PATH}`,
+      lastModified: TRUCK_TOOL_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7
     },
     {
       url: `${SITE_URL}${GST_TOOL_PATH}`,

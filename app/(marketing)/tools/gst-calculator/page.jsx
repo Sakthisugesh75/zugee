@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import GstCalculator from "@/components/tools/GstCalculator";
+import ToolHeader from "@/components/tools/ToolHeader";
 import { GST_TOOL, GST_TOOL_PATH, gstToolExample, gstToolSchema } from "@/lib/tools";
 import { serializeJsonLd } from "@/lib/structured-data";
 
@@ -37,26 +38,7 @@ export default function GstCalculatorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(gstToolSchema()) }} />
 
-      <header className="relative pt-28 pb-10 md:pt-36 md:pb-12 overflow-hidden bg-canvas light-mesh border-b border-ink/[0.06] print:hidden">
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400 list-none p-0 m-0">
-              <li>
-                <Link href="/" className="hover:text-brand transition-colors">Home</Link>
-              </li>
-              <li aria-hidden="true" className="text-slate-600">/</li>
-              <li aria-current="page" className="text-slate-200 font-medium">GST calculator</li>
-            </ol>
-          </nav>
-          <p className="mb-5">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-ink/[0.03] border border-cyan-400/30 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-cyan-400">
-              Free tool
-            </span>
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-fg leading-[1.1] mb-5 max-w-4xl">{GST_TOOL.h1}</h1>
-          <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl m-0">{GST_TOOL.intro}</p>
-        </div>
-      </header>
+      <ToolHeader name="GST calculator" h1={GST_TOOL.h1} intro={GST_TOOL.intro} />
 
       <section aria-label="GST calculator" className="py-10 sm:py-14 bg-canvas">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
