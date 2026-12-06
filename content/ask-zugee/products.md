@@ -37,7 +37,7 @@ Overview: ZUGEE Fleet keeps your vehicles, drivers, bookings, trips, maintenance
 Features:
 - Vehicle records for the whole fleet: Add every truck, tanker, cab or bus once, with its registration number and type. Its trips, maintenance and billing all hang off that one record, so you stop keeping a separate register for each vehicle.
 - Driver details and duty in one list: Keep each driver's details in ZUGEE Fleet and see which trips they have run. When a driver leaves, the trip history stays with your company instead of leaving in their phone.
-- Transport management software for bookings: Take a booking when the customer calls, then assign a vehicle and a driver to it. Your dispatch desk works from one booking list instead of a notebook, a whiteboard and three phones.
+- Booking and dispatch software for your own vehicles: Take a booking when the customer calls, then assign a vehicle and a driver to it. Your dispatch desk works from one booking list instead of a notebook, a whiteboard and three phones.
 - Trip sheet software instead of paper trip sheets: Each trip has its own digital trip sheet: the booking it belongs to, the vehicle, the driver and the route. No more collecting crumpled sheets from the cabin at the end of the week.
 - Vehicle maintenance software with a history: Record every service, repair and part change against the vehicle. Before you send a vehicle on a long run, you can check when it was last serviced and what work was done.
 - GST billing for transport customers: Raise bills for completed trips from the trip record, with your business details and your customer's details on the invoice. Your accountant can keep using Tally; we export what they need.

@@ -21,10 +21,11 @@ test("the catalog entry is Zugetics, still Coming Soon, with no product-template
   assert.equal(product.pageSlug, undefined);
 });
 
-test("title and description fit search results and say it is coming soon", () => {
+test("title and description fit search results, and the description says it is coming soon", () => {
   assert.ok(ZUGETICS.title.length <= 60, `title is ${ZUGETICS.title.length} chars`);
   assert.ok(ZUGETICS.description.length >= 140 && ZUGETICS.description.length <= 155, `description is ${ZUGETICS.description.length} chars`);
-  assert.match(ZUGETICS.title, /coming soon/i);
+  assert.match(ZUGETICS.title, /transport management software/i);
+  assert.match(ZUGETICS.title, /zugetics/i);
   assert.match(ZUGETICS.description, /coming soon/i);
   assert.match(ZUGETICS.h1, /transport management software/i);
 });
@@ -48,7 +49,8 @@ test("structured data is a web page with a breadcrumb, nothing for sale and no r
 test("the page is linked: sitemap, footer, llms.txt, and the demo is the ZUGEE subdomain", () => {
   assert.match(read("app/sitemap.js"), /ZUGETICS_PATH/);
   assert.match(read("components/layout/Footer.jsx"), /href: "\/transport-management-software"/);
-  assert.match(read("app/(marketing)/products/page.jsx"), /href=\{ZUGETICS_PATH\}/, "Coming soon card on /products");
+  assert.match(read("app/(marketing)/products/page.jsx"), /href=\{ZUGETICS_PATH\}/, "Zugetics card on /products");
+  assert.match(read("components/product/ProductCard.jsx"), /coming_soon[\s\S]*Coming soon/, "the card shows the Coming soon badge");
   assert.match(read("components/layout/Navbar.jsx"), /label: "Products", href: "\/products"/, "navbar Products opens the /products page");
   assert.match(read("components/home/ProductShowcase.jsx"), /href="\/products"/, "homepage carousel links to all products");
   assert.ok(buildLlmsTxt(SITE).includes(`${SITE}${ZUGETICS_PATH}`));
