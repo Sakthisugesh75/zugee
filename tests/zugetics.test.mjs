@@ -48,6 +48,9 @@ test("structured data is a web page with a breadcrumb, nothing for sale and no r
 test("the page is linked: sitemap, footer, llms.txt, and the demo is the ZUGEE subdomain", () => {
   assert.match(read("app/sitemap.js"), /ZUGETICS_PATH/);
   assert.match(read("components/layout/Footer.jsx"), /href: "\/transport-management-software"/);
+  assert.match(read("app/(marketing)/products/page.jsx"), /href=\{ZUGETICS_PATH\}/, "Coming soon card on /products");
+  assert.match(read("components/layout/Navbar.jsx"), /label: "Products", href: "\/products"/, "navbar Products opens the /products page");
+  assert.match(read("components/home/ProductShowcase.jsx"), /href="\/products"/, "homepage carousel links to all products");
   assert.ok(buildLlmsTxt(SITE).includes(`${SITE}${ZUGETICS_PATH}`));
   assert.equal(ZUGETICS_DEMO_URL, "https://zugetics.getzugee.com");
   assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "app", "(marketing)", "transport-management-software", "page.jsx")));

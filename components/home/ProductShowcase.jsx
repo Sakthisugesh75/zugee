@@ -284,6 +284,13 @@ export default function ProductShowcase() {
             From CRM and billing to fleet, travel, education and operations — pick the ZUGEE product built for your kind of business.
             Each one runs as its own system, with its own login and data.
           </p>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            See all products
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
 
         </div>
 

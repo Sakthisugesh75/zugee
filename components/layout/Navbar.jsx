@@ -21,9 +21,9 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Products", targetId: "products" },
+    // Products and Pricing have their own pages; the others are homepage sections.
+    { label: "Products", href: "/products" },
     { label: "How it works", targetId: "how-it-works" },
-    // Pricing has its own page (SEO brief); the others are homepage sections.
     { label: "Pricing", href: "/pricing" },
     { label: "FAQ", targetId: "faq" }
   ];

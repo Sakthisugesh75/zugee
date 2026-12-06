@@ -6,7 +6,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/product/ProductCard";
-import { PRODUCT_CATEGORIES, availableProducts } from "@/lib/products";
+import { PRODUCT_CATEGORIES, availableProducts, getProduct } from "@/lib/products";
+import { ZUGETICS_PATH } from "@/lib/zugetics";
 import { productsHubSchema, serializeJsonLd } from "@/lib/structured-data";
 
 const TITLE = "Industry-Specific Business Software for Indian SMEs";
@@ -44,6 +45,7 @@ const groups = PRODUCT_CATEGORIES.map((category) => ({
   products: availableProducts().filter((p) => p.category === category.id && p.pageSlug)
 })).filter((group) => group.products.length > 0);
 const listed = groups.flatMap((group) => group.products);
+const zugetics = getProduct("logistics");
 
 export default function ProductsHubPage() {
   return (
@@ -108,6 +110,35 @@ export default function ProductsHubPage() {
           </div>
         </section>
       ))}
+
+      {/* Coming Soon products that already have a page. Kept out of `listed` and the ItemList schema:
+          nothing here is for sale yet. */}
+      <section aria-labelledby="coming-soon" className="py-16 sm:py-20 bg-canvas border-b border-ink/[0.06]">
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-3xl mb-10">
+            <h2 id="coming-soon" className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight leading-tight mb-3">Coming soon</h2>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">Being built now. Not available to buy yet, but you can try the demo.</p>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 list-none p-0 m-0">
+            <li>
+              <Link
+                href={ZUGETICS_PATH}
+                className="group h-full p-6 flex flex-col rounded-2xl bg-card border border-line shadow-card hover:border-cyan-500/40 transition-colors"
+              >
+                <span className="self-start inline-flex items-center px-2.5 py-1 mb-3 rounded-full bg-amber-400/10 border border-amber-400/40 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-400">
+                  Coming soon
+                </span>
+                <h3 className="text-lg font-bold text-fg mb-2">{zugetics.name}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed mb-4 flex-1">{zugetics.description}</p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 group-hover:text-cyan-300">
+                  Transport management software
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="py-16 sm:py-20 bg-canvas-alt border-b border-ink/[0.06]">
         <div className="container max-w-3xl mx-auto px-4 sm:px-6 text-center">
