@@ -16,6 +16,10 @@ import {
   CAB_TRIP_SHEET_FIELDS,
   DAILY_TRIP_SHEET,
   DAILY_TRIP_SHEET_DOWNLOAD,
+  LR_DOWNLOAD,
+  LR_FIELDS,
+  LR_REGISTER,
+  LR_REGISTER_DOWNLOAD,
   PATIENT_REGISTRATION_DOWNLOAD,
   PATIENT_REGISTRATION_FIELDS,
   PG_RENT_RECEIPT_DOWNLOAD,
@@ -36,7 +40,9 @@ const TEMPLATES = [
   { title: "Daily Trip Sheet", grid: DAILY_TRIP_SHEET, href: DAILY_TRIP_SHEET_DOWNLOAD, created: "2026-12-04" },
   { title: "Patient Registration Form", fields: PATIENT_REGISTRATION_FIELDS, href: PATIENT_REGISTRATION_DOWNLOAD, created: "2026-12-04" },
   { title: "PG Rent Receipt", fields: PG_RENT_RECEIPT_FIELDS, href: PG_RENT_RECEIPT_DOWNLOAD, created: "2026-12-05" },
-  { title: "PG Rent Register", grid: PG_RENT_REGISTER, href: PG_RENT_REGISTER_DOWNLOAD, created: "2026-12-05" }
+  { title: "PG Rent Register", grid: PG_RENT_REGISTER, href: PG_RENT_REGISTER_DOWNLOAD, created: "2026-12-05" },
+  { title: "LR (Lorry Receipt)", fields: LR_FIELDS, href: LR_DOWNLOAD, created: "2026-12-06" },
+  { title: "LR Register", grid: LR_REGISTER, href: LR_REGISTER_DOWNLOAD, created: "2026-12-06" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

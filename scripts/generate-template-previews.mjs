@@ -18,6 +18,11 @@ import {
   CAB_TRIP_SHEET_FIELDS,
   DAILY_TRIP_SHEET,
   DAILY_TRIP_SHEET_PDF,
+  LR_FIELDS,
+  LR_IMAGE,
+  LR_PDF,
+  LR_REGISTER,
+  LR_REGISTER_PDF,
   PATIENT_REGISTRATION_FIELDS,
   PATIENT_REGISTRATION_IMAGE,
   PATIENT_REGISTRATION_PDF,
@@ -186,6 +191,29 @@ const DOCUMENTS = [
       body: gridTable(PG_RENT_REGISTER),
       landscape: true,
       footNote: "Write each payment in on the day it comes in."
+    })
+  },
+  {
+    name: "lr-format",
+    pdf: LR_PDF,
+    image: LR_IMAGE,
+    html: page({
+      title: "LR (Lorry Receipt / Bilty)",
+      sub: "Consignment note for goods carried by road. Print four copies: consignor, consignee, driver and office.",
+      body: formTable(LR_FIELDS),
+      footNote: "Number LRs in sequence; keep cancelled ones in the book."
+    })
+  },
+  {
+    name: "lr-register",
+    pdf: LR_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "LR Register",
+      sub: "One line per LR issued. Tick POD received and write the bill number when billed.",
+      body: gridTable(LR_REGISTER),
+      landscape: true,
+      footNote: "Chase missing PODs every week."
     })
   }
 ];

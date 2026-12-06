@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-lr-format.jpg',
+    chip: 'Fleet & Transport',
+    title: 'LR Format (Bilty)',
+    subtitle: 'Free lorry receipt template for transporters',
+  },
+  {
     file: 'blog-gst-billing-app-alternatives.jpg',
     chip: 'Business Software',
     title: 'Vyapar vs myBillBook',
