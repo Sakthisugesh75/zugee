@@ -6,18 +6,23 @@
 import { FAQ_ITEMS, FEATURE_ROADMAP_UPDATED } from "@/lib/site-content";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import TutuPerch from "@/components/chat/TutuPerch";
+import SmoothScrollLink from "@/components/layout/SmoothScrollLink";
 
 const DEFAULT_ITEMS = FAQ_ITEMS.map((faq) => ({ q: faq.question, a: faq.answer }));
 
 /**
- * @param {{ items?: { q: string, a: string }[], title?: string, subtitle?: string, showRoadmapNote?: boolean }} props
+ * @param {{ items?: { q: string, a: string }[], title?: string, subtitle?: string, showRoadmapNote?: boolean,
+ *           headingLevel?: "h1" | "h2" }} props
+ * headingLevel is "h1" on /faq, where this section is the page's heading.
  */
 export default function FAQSection({
   items = DEFAULT_ITEMS,
   title = "Frequently Asked Questions",
   subtitle = "Everything you need to know about ZUGEE",
-  showRoadmapNote = true
+  showRoadmapNote = true,
+  headingLevel = "h2"
 }) {
+  const Heading = headingLevel;
   return (
     <div id="faq" className="max-w-3xl mx-auto scroll-mt-[80px]">
       {/* Section Header */}
@@ -27,9 +32,9 @@ export default function FAQSection({
           {/* Live mascot perch: beside the "?" icon, raised so Tutu clears the heading below */}
           <TutuPerch say="Still have a question? Ask me!" mood="happy" style={{ left: "calc(100% + 70px)", top: "-10px" }} />
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight mb-3">
+        <Heading className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight mb-3">
           {title}
-        </h2>
+        </Heading>
         <p className="text-base text-slate-300">
           {subtitle}
         </p>
@@ -68,15 +73,15 @@ export default function FAQSection({
       {/* Still have questions CTA */}
       <div className="mt-10 text-center">
         <p className="text-sm text-slate-400 mb-3">Still have questions?</p>
-        <a
-          href="#contact"
+        <SmoothScrollLink
+          targetId="contact"
           className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold text-sm transition-colors"
         >
           Get in touch with us
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
-        </a>
+        </SmoothScrollLink>
       </div>
     </div>
   );

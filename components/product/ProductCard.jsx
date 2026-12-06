@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   const { accent, icon: Icon } = getAccent(product.slug);
   return (
     <Link
-      href={productPagePath(product) || "/#products"}
+      href={productPagePath(product) || "/products"}
       className="group h-full p-6 flex flex-col rounded-2xl bg-card border border-line shadow-card hover:border-cyan-500/40 transition-colors"
     >
       <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] mb-3 text-slate-300">

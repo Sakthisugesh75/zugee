@@ -46,11 +46,11 @@ function loadConversation() {
   }
 }
 
-/** Scroll to the demo form on this page with the product pre-selected, or go to the homepage form. */
+/** Scroll to the demo form on this page with the product pre-selected, or go to the /contact page. */
 function openDemoForm(slug, router) {
   const form = document.getElementById("contact");
   if (!form) {
-    router.push("/#contact");
+    router.push("/contact");
     return;
   }
   if (slug && slug !== "other") {

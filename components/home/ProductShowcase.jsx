@@ -143,7 +143,7 @@ function ZenXProductHero({ product }) {
 
       {/* 4. ZenXAI-Style Glowing CTA Button — Opens Product Deep-Dive Preview */}
       <Link
-        href={productPagePath(product) || "/#contact"}
+        href={productPagePath(product) || "/contact"}
         className="group/cta inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition-all duration-300 shadow-lg hover:scale-105"
         style={{
           background: `linear-gradient(135deg, ${accent.accent}, ${accent.accent2})`,

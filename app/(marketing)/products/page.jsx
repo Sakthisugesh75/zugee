@@ -147,7 +147,7 @@ export default function ProductsHubPage() {
             Tell us about your business on a short call. We will show you the product that fits, or tell you honestly if
             none does yet.
           </p>
-          <Link href="/#contact" className="btn-primary text-base !py-3.5 !px-8">
+          <Link href="/contact" className="btn-primary text-base !py-3.5 !px-8">
             <span>Book a free demo</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>

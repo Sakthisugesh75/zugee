@@ -3,7 +3,7 @@
 # FAQ (from the website)
 
 Q: Which ZUGEE products can I use today?
-A: Every product shown on this page is ready to use today. Book a demo and we will arrange a meeting to show you the product working before you decide.
+A: Every product on our Products page is ready to use today, except those marked Coming Soon, which are still being built. Book a demo and we will arrange a meeting to show you the product working before you decide.
 
 Q: Can I use more than one ZUGEE product?
 A: Yes. Each ZUGEE product is separate software with its own login and its own data, built for one kind of business. You can use two or more side by side, and we set up each one for you.

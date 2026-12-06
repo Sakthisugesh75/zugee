@@ -21,15 +21,15 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    // Products and Pricing have their own pages; the others are homepage sections.
+    // Every item is its own page. The homepage keeps these sections too, so old /#… links still work.
     { label: "Products", href: "/products" },
-    { label: "How it works", targetId: "how-it-works" },
+    { label: "How it works", href: "/how-it-works" },
     { label: "Pricing", href: "/pricing" },
-    { label: "FAQ", targetId: "faq" }
+    { label: "FAQ", href: "/faq" }
   ];
 
-  // Nav items are real links to the homepage sections (/#pricing), so crawlers can follow them.
-  // When the section is on the current page, scroll to it smoothly instead of navigating.
+  // "Book a Demo" is a real link to /contact. When this page has its own demo form (the homepage, a
+  // product page, which preselects its product), it scrolls there smoothly instead of navigating.
   const scrollToSection = (event, targetId) => {
     const section = document.getElementById(targetId);
     if (!section) {
@@ -83,8 +83,8 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.label}
-              href={link.href || `/#${link.targetId}`}
-              onClick={(e) => (link.href ? setMobileMenuOpen(false) : scrollToSection(e, link.targetId))}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
               className="text-[13px] font-medium text-slate-300 hover:text-fg px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-200 hover:bg-cyan-500/10 hover:text-cyan-300 whitespace-nowrap"
             >
               {link.label}
@@ -96,7 +96,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <ThemeToggle className="w-10 h-10" />
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={(e) => scrollToSection(e, "contact")}
             className="btn-primary text-sm !py-2.5 !px-5 whitespace-nowrap cursor-pointer"
           >
@@ -112,7 +112,7 @@ export default function Navbar() {
             <ThemeToggle className="w-[42px] h-[42px]" />
           </div>
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={(e) => scrollToSection(e, "contact")}
             className="btn-primary text-xs !py-2 !px-3.5"
           >
@@ -139,8 +139,8 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
-                  href={link.href || `/#${link.targetId}`}
-                  onClick={(e) => (link.href ? setMobileMenuOpen(false) : scrollToSection(e, link.targetId))}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="text-base font-medium text-slate-300 hover:text-brand py-2.5 flex items-center justify-between w-full text-left"
                 >
                   <span>{link.label}</span>
@@ -155,7 +155,7 @@ export default function Navbar() {
 
               <div className="pt-4 flex flex-col gap-3">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   onClick={(e) => scrollToSection(e, "contact")}
                   className="btn-primary w-full text-center justify-center text-sm !py-3.5"
                 >

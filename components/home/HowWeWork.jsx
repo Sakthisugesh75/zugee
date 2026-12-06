@@ -15,7 +15,9 @@ import TutuPerch from "@/components/chat/TutuPerch";
 const STEP_ICONS = [Building2, Calendar, Database, Rocket];
 const STEPS = ONBOARDING_STEPS.map((step, i) => ({ ...step, icon: STEP_ICONS[i] }));
 
-export default function HowWeWork() {
+/** `headingLevel`: "h2" on the homepage; "h1" on /how-it-works, where this section is the page's heading. */
+export default function HowWeWork({ headingLevel = "h2" }) {
+  const Heading = headingLevel;
   const [visibleSteps, setVisibleSteps] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef(null);
@@ -64,7 +66,7 @@ export default function HowWeWork() {
           <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-cyan-400 mb-3">
             White-Glove Implementation
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg mb-4 leading-tight">
+          <Heading className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg mb-4 leading-tight">
             No Disruption. No Headaches.{" "}
             <span
               style={{
@@ -75,7 +77,7 @@ export default function HowWeWork() {
             >
               How We Onboard You.
             </span>
-          </h2>
+          </Heading>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
             You don&apos;t spend months wrestling with software configuration. Our team migrates your data and trains your staff in 14 days.
           </p>

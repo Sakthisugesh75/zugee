@@ -1,7 +1,7 @@
 // app/sitemap.js
 // Next.js sitemap generator for SEO.
 // Search engines ignore #fragment URLs, so only real routes are listed: the homepage, the products
-// hub, the product landing pages, /pricing, /about, the blog and its published posts, and the legal
+// hub, the product landing pages, /pricing, /about, /how-it-works, /faq, /contact, the blog and its published posts, and the legal
 // pages. /case-studies stays out until a real case study is published (it is noindex until then).
 
 import { SITE_URL } from "@/lib/site";
@@ -19,6 +19,8 @@ export const PRODUCT_PAGES_UPDATED = "2026-10-31";
 // Bump when /pricing or /about changes.
 export const PRICING_PAGE_UPDATED = "2026-10-31";
 export const ABOUT_PAGE_UPDATED = "2026-10-31";
+// Bump when /how-it-works, /faq or /contact changes.
+export const SECTION_PAGES_UPDATED = "2026-12-06";
 
 export default function sitemap() {
   const posts = publishedPosts();
@@ -56,6 +58,12 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.6
     },
+    ...["/how-it-works", "/faq", "/contact"].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: SECTION_PAGES_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.6
+    })),
     {
       url: `${SITE_URL}${ZUGETICS_PATH}`,
       lastModified: ZUGETICS_UPDATED,

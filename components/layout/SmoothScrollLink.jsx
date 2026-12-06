@@ -1,10 +1,13 @@
 // components/layout/SmoothScrollLink.jsx
 "use client";
 
+import { sectionHref } from "@/lib/routes";
+
 /**
- * A real link to a homepage section ("/#contact"), so crawlers can follow it and it works without
- * JavaScript. When the section is on the current page it scrolls there smoothly, below the fixed
- * navbar, without changing the URL hash; otherwise the browser navigates to the homepage section.
+ * A real link to a section, so crawlers can follow it and it works without JavaScript. Sections
+ * with a page of their own (lib/routes.js: /contact, /faq, /how-it-works) link to that page; others
+ * to the homepage anchor. When the section is on the current page it scrolls there smoothly, below
+ * the fixed navbar, without changing the URL.
  */
 export default function SmoothScrollLink({ targetId, className, style, children, onClick }) {
   const handleClick = (e) => {
@@ -33,7 +36,7 @@ export default function SmoothScrollLink({ targetId, className, style, children,
   };
 
   return (
-    <a href={`/#${targetId}`} onClick={handleClick} className={className} style={style}>
+    <a href={sectionHref(targetId)} onClick={handleClick} className={className} style={style}>
       {children}
     </a>
   );

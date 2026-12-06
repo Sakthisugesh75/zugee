@@ -1,6 +1,5 @@
 // components/layout/Footer.jsx
-// Footer. Links are real links (crawlable); a link to a section on the current page scrolls to it
-// smoothly instead of navigating.
+// Footer. Every link is a real link to a page (crawlable).
 //
 // Contact details (location, phone/WhatsApp, support email) come from lib/site.js.
 // The full street address comes from lib/about.js (ADDRESS) once the owner fills it in; until then
@@ -17,40 +16,23 @@ import { ADDRESS, isFilled } from "@/lib/about";
 import { LOCATION_DISPLAY, PHONE_DISPLAY, PHONE_E164, SOCIAL_PROFILES, SUPPORT_EMAIL, WHATSAPP_CHAT_URL } from "@/lib/site";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-// `href` links go to a page; `targetId` links go to a homepage section (and scroll when it is on this page).
+// Every quick link is its own page (no /#section links; search engines ignore fragments).
 const SITE_LINKS = [
   { label: "Products", href: "/products" },
-  { label: "How it works", targetId: "how-it-works" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Free tools", href: "/tools" },
   { label: "Zugetics (coming soon)", href: "/transport-management-software" },
-  { label: "FAQ", targetId: "faq" },
-  { label: "Book a demo", targetId: "contact" }
+  { label: "FAQ", href: "/faq" },
+  { label: "Book a demo", href: "/contact" }
 ];
 
 const linkClass = "text-slate-400 hover:text-brand transition-colors cursor-pointer bg-transparent border-none text-left p-0";
 
 export default function Footer() {
   const listedProducts = availableProducts();
-
-  const scrollToSection = (event, targetId) => {
-    const section = document.getElementById(targetId);
-    // Not on this page: let the link navigate to the homepage section.
-    if (!section) return;
-    event.preventDefault();
-
-    const navbar = document.querySelector("header");
-    const navbarHeight = navbar?.getBoundingClientRect().height || 0;
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const targetPosition = sectionTop - navbarHeight - 16;
-
-    window.scrollTo({
-      top: Math.max(0, targetPosition),
-      behavior: "smooth"
-    });
-  };
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -138,8 +120,7 @@ export default function Footer() {
               {SITE_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link
-                    href={l.href || `/#${l.targetId}`}
-                    onClick={l.href ? undefined : (e) => scrollToSection(e, l.targetId)}
+                    href={l.href}
                     className={linkClass}
                   >
                     {l.label}
@@ -155,7 +136,7 @@ export default function Footer() {
               {/* Every Available product, linked to its own page. */}
               {listedProducts.map((p) => (
                 <li key={p.slug}>
-                  <Link href={productPagePath(p) || "/#products"} className={linkClass}>
+                  <Link href={productPagePath(p) || "/products"} className={linkClass}>
                     {p.name}
                   </Link>
                 </li>

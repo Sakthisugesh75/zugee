@@ -22,15 +22,18 @@ const labelClass = "block text-sm font-medium text-slate-200 mb-2";
 
 /**
  * @param {{ businessTypes: { id: string, label: string }[], initialIndustry?: string,
- *           title?: string, intro?: string }} props
+ *           title?: string, intro?: string, headingLevel?: "h1" | "h2" }} props
  * initialIndustry preselects the business type (a product page passes its own product).
+ * headingLevel is "h1" on /contact, where this form is the page's heading.
  */
 export default function ContactSection({
   businessTypes,
   initialIndustry = "",
   title = "Book a demo",
-  intro = "Tell us about your business. We'll call or WhatsApp you to fix a time and show you the product live."
+  intro = "Tell us about your business. We'll call or WhatsApp you to fix a time and show you the product live.",
+  headingLevel = "h2"
 }) {
+  const Heading = headingLevel;
   const emptyForm = { ...EMPTY_FORM, industry: initialIndustry };
   const [formData, setFormData] = useState(emptyForm);
   const [honeypot, setHoneypot] = useState("");
@@ -123,9 +126,9 @@ export default function ContactSection({
 
       <div className="container relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-fg tracking-tight mb-4">
+          <Heading className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-fg tracking-tight mb-4">
             {title}
-          </h2>
+          </Heading>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
             {intro}
           </p>
