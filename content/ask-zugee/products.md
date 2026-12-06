@@ -258,4 +258,4 @@ Questions and answers:
 - Q: How much does ZUGEE Care cost? A: ZUGEE Care's price depends on the number of users and branches, plus a one-time setup fee for configuring departments, services and price lists, migrating records and training staff. We share a clear quote on a short call.
 
 ## Coming soon (not available yet, no dates)
-Logistics Management, Gym CRM & ERP, Salon CRM & ERP, Civil Construction Management, Warehouse Management, Task Management
+Zugetics, Gym CRM & ERP, Salon CRM & ERP, Civil Construction Management, Warehouse Management, Task Management

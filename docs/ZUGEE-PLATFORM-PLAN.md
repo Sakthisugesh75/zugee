@@ -317,7 +317,7 @@ Until then, the status below is the **highest it can be**, not what it is.
 | **Live** *(pending the checklist)* | **Transposs** | Mature codebase with tenancy, RBAC, tests and payments. Confirm the production URL and a customer |
 | **Beta** *(pending review + checklist)* | Tours & Travels CRM, Aqua ERP, Real Estate ERP, ManuFlow | Code exists; not yet reviewed. Each needs the same review Transposs got |
 | **In Development** | ZUGEE Core ERP/CRM (this repo), ZUGEE Platform itself | Being built in Phases 1–4 |
-| **Coming Soon** | School ERP (folder empty), College Management, PG Management, Resort Management, Logistics Management, Gym, Salon, Medical CRM, Civil Construction, Task Management, Warehouse | No code found on this machine. **If these exist elsewhere, share the paths and they'll be re-graded** |
+| **Coming Soon** | School ERP (folder empty), College Management, PG Management, Resort Management, Logistics Management (named **Zugetics** on 2026-12-06; demo with sample data at zugetics.getzugee.com, Coming Soon page /transport-management-software), Gym, Salon, Medical CRM, Civil Construction, Task Management, Warehouse | No code found on this machine. **If these exist elsewhere, share the paths and they'll be re-graded** |
 | **Clarify** | `ridexo` (Transposs fork?), OmniCore (is it Core ERP, or a separate product?) | — |
 
 ---

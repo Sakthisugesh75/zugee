@@ -25,6 +25,7 @@ const SITE_LINKS = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Free tools", href: "/tools" },
+  { label: "Zugetics (coming soon)", href: "/transport-management-software" },
   { label: "FAQ", targetId: "faq" },
   { label: "Book a demo", targetId: "contact" }
 ];

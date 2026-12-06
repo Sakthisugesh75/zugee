@@ -167,4 +167,7 @@ for (const { file, ...spec } of BLOG) await render(spec, file);
 await render({ chip: 'Free tool', title: 'GST Calculator', subtitle: 'CGST, SGST and IGST for your invoice' }, 'tool-gst-calculator.jpg');
 await render({ chip: 'Free tool', title: 'Truck Trip Profit', subtitle: 'Real profit after diesel, tolls, tyres and EMI' }, 'tool-truck-trip-profit-calculator.jpg');
 
+// Coming Soon pages.
+await render({ chip: 'Coming soon', title: 'Zugetics', subtitle: 'Transport management software by ZUGEE' }, 'transport-management-software.jpg');
+
 console.log(`\nDone: ${products.length + BLOG.length} images in public/og/`);
