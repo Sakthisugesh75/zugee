@@ -69,6 +69,9 @@ function PlanIncludes({ planKey, accentClass = "text-cyan-400" }) {
 /** `headingLevel`: "h2" on the homepage; "h1" on /pricing, where this section is the page's heading. */
 export default function PricingSection({ plans, headingLevel = "h2" }) {
   const Heading = headingLevel;
+  // On /pricing the H1 names what people search for; the homepage keeps its tagline.
+  const [headingLead, headingAccent] =
+    headingLevel === "h1" ? ["ZUGEE Pricing:", "Setup Fee and Subscription Plans."] : ["Get the Best Price", "For Your Business."];
   const [openAccordions, setOpenAccordions] = useState({ starter: false, growth: false });
   const [isMatrixOpen, setIsMatrixOpen] = useState(false);
 
@@ -100,7 +103,7 @@ export default function PricingSection({ plans, headingLevel = "h2" }) {
             Pricing
           </p>
           <Heading className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg mb-4 leading-tight">
-            Get the Best Price{" "}
+            {headingLead}{" "}
             <span
               style={{
                 backgroundImage: "linear-gradient(135deg, #06B6D4, #3B82F6)",
@@ -108,7 +111,7 @@ export default function PricingSection({ plans, headingLevel = "h2" }) {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              For Your Business.
+              {headingAccent}
             </span>
           </Heading>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">

@@ -62,7 +62,7 @@ test("slugs are unique", () => {
 
 test("titles and descriptions fit search results", () => {
   for (const post of BLOG_POSTS) {
-    assert.ok(post.title.length <= 70, `${post.slug}: title is ${post.title.length} chars`);
+    assert.ok(post.title.length <= 60, `${post.slug}: title is ${post.title.length} chars`);
     assert.ok(
       post.description.length >= 120 && post.description.length <= 160,
       `${post.slug}: description is ${post.description.length} chars`

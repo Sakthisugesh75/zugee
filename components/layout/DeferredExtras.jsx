@@ -12,9 +12,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { activeGreeting } from "@/lib/festive";
+import { CLARITY_PROJECT_ID } from "@/lib/analytics-consent";
 
 const ChatWidget = dynamic(() => import("@/components/chat/ChatWidget"), { ssr: false });
 const FestiveGreeting = dynamic(() => import("@/components/layout/FestiveGreeting"), { ssr: false });
+// The usage-recording notice (Microsoft Clarity, consent first). Loaded only when a project ID is set.
+const AnalyticsConsent = dynamic(() => import("@/components/layout/AnalyticsConsent"), { ssr: false });
 
 // Upper bound on the idle wait, so the chat always appears even on a page that never goes idle.
 const IDLE_TIMEOUT_MS = 3000;
@@ -43,6 +46,7 @@ export default function DeferredExtras() {
   return (
     <>
       <ChatWidget />
+      {CLARITY_PROJECT_ID && <AnalyticsConsent />}
       {activeGreeting() && <FestiveGreeting />}
     </>
   );

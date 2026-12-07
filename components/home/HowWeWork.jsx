@@ -18,6 +18,9 @@ const STEPS = ONBOARDING_STEPS.map((step, i) => ({ ...step, icon: STEP_ICONS[i] 
 /** `headingLevel`: "h2" on the homepage; "h1" on /how-it-works, where this section is the page's heading. */
 export default function HowWeWork({ headingLevel = "h2" }) {
   const Heading = headingLevel;
+  // On its own page the H1 names what people search for; the homepage keeps its tagline.
+  const [headingLead, headingAccent] =
+    headingLevel === "h1" ? ["How ZUGEE setup works:", "Live in 14 Days."] : ["No Disruption. No Headaches.", "How We Onboard You."];
   const [visibleSteps, setVisibleSteps] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef(null);
@@ -67,7 +70,7 @@ export default function HowWeWork({ headingLevel = "h2" }) {
             White-Glove Implementation
           </p>
           <Heading className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg mb-4 leading-tight">
-            No Disruption. No Headaches.{" "}
+            {headingLead}{" "}
             <span
               style={{
                 backgroundImage: "linear-gradient(135deg, #06B6D4, #3B82F6)",
@@ -75,7 +78,7 @@ export default function HowWeWork({ headingLevel = "h2" }) {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              How We Onboard You.
+              {headingAccent}
             </span>
           </Heading>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">

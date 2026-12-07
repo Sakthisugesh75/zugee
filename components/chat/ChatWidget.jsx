@@ -257,6 +257,7 @@ export default function ChatWidget() {
           ref={panelRef}
           role="dialog"
           aria-modal="true"
+          data-clarity-mask="True"
           aria-label="Ask Tutu, ZUGEE's chat assistant"
           onKeyDown={trapFocus}
           className="fixed z-40 right-3 bottom-3 w-[min(290px,calc(100vw-1.5rem))] sm:right-5 sm:bottom-[10.5rem] sm:w-[320px] h-[min(390px,calc(100dvh-6.5rem))] sm:h-[min(440px,calc(100dvh-13rem))] flex flex-col rounded-2xl bg-surface border border-line shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] overflow-hidden"

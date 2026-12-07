@@ -15,6 +15,7 @@
     "og:generate": "node scripts/generate-og-images.mjs"
   },
   "dependencies": {
+    "@microsoft/clarity": "^1.0.2",
     "@supabase/supabase-js": "^2.116.0",
     "lucide-react": "^1.45.0",
     "next": "16.3.8",

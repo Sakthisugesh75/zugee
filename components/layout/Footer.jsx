@@ -12,6 +12,7 @@ import Link from "next/link";
 import MascotLogo from "@/components/ui/MascotLogo";
 import { availableProducts, productPagePath } from "@/lib/products";
 import { LEGAL_PAGES } from "@/lib/legal";
+import { CLARITY_PROJECT_ID, CONSENT_OPEN_EVENT } from "@/lib/analytics-consent";
 import { ADDRESS, isFilled } from "@/lib/about";
 import { LOCATION_DISPLAY, PHONE_DISPLAY, PHONE_E164, SOCIAL_PROFILES, SUPPORT_EMAIL, WHATSAPP_CHAT_URL } from "@/lib/site";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -162,6 +163,18 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                {/* Reopens the usage-recording notice (components/layout/AnalyticsConsent.jsx). */}
+                {CLARITY_PROJECT_ID && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+                      className="text-slate-400 hover:text-brand transition-colors cursor-pointer bg-transparent border-none p-0"
+                    >
+                      Cookie settings
+                    </button>
+                  </li>
+                )}
               </ul>
             </nav>
           </div>

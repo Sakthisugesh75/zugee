@@ -13,13 +13,16 @@ const isProduction = process.env.NODE_ENV === "production";
 // Report-only for now: Next.js inlines scripts, so an enforcing CSP needs nonces (Phase 8).
 // Browsers log violations to the console without blocking anything, which shows what a strict
 // policy would break before we enforce it.
+// Microsoft Clarity (loaded only after a visitor allows it; components/layout/AnalyticsConsent.jsx)
+// fetches its script from *.clarity.ms and sends data to *.clarity.ms and c.bing.com.
+const CLARITY_SOURCES = "https://*.clarity.ms https://c.bing.com";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${CLARITY_SOURCES}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${CLARITY_SOURCES}`,
   "font-src 'self'",
-  "connect-src 'self' https://*.supabase.co",
+  `connect-src 'self' https://*.supabase.co ${CLARITY_SOURCES}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

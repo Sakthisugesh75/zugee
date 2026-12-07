@@ -220,7 +220,12 @@ test("legal pages publish no price and no promise the company cannot keep", () =
   assert.match(privacy, /We do not promise that your data never leaves India/);
   // Since the chat assistant (2026-10-25) the site sets a guest cookie, so the policy must say exactly
   // what it keeps instead of "no cookies".
-  assert.match(privacy, /sets no advertising, analytics or tracking cookies/);
+  // Since Microsoft Clarity (2026-12-07): analytics only with consent, and the policy names it.
+  assert.match(privacy, /sets no advertising cookies, and sets analytics cookies only if you allow them/);
+  assert.match(privacy, /Microsoft \(Clarity\)/);
+  assert.match(privacy, /_clck and _clsk/);
+  assert.match(privacy, /zugee-analytics-consent \(local storage\)/);
+  assert.ok(!/We run no analytics, advertising or tracking scripts/.test(privacy), "Clarity is an analytics script");
   assert.match(privacy, /zugee_chat_guest \(cookie\)/);
   assert.match(privacy, /scrambled, one-way code made from your IP address/);
   assert.ok(!/sets no cookies for visitors/.test(privacy), "the site does set a cookie for chat guests");

@@ -101,10 +101,21 @@ const sections = [
             cookie) and for a scrambled, one-way code made from your IP address, never the address itself. These
             counts hold no names or messages and are deleted after two days.
           </li>
+          <li>
+            <strong>Only if you click Allow on the usage-recording notice:</strong> Microsoft Clarity records how you
+            use the website, meaning the pages you view, clicks, scrolling and mouse movement, your type of device and
+            browser, and an approximate location (country) worked out from your IP address. What you type into the
+            demo form and the chat assistant is hidden from these recordings. We use them only to find and fix
+            problems with the website. You can withdraw at any time with &quot;Cookie settings&quot; at the bottom of
+            every page.
+          </li>
         </ul>
         <h3>What we do not collect</h3>
         <ul>
-          <li>We run no analytics, advertising or tracking scripts on this website.</li>
+          <li>
+            We run no advertising scripts on this website, and no analytics unless you allow usage recording (see
+            above).
+          </li>
           <li>
             We never see or store card numbers, UPI PINs, net-banking passwords or OTPs. Payments reach our bank
             account directly, and we only record that they arrived.
@@ -187,6 +198,11 @@ const sections = [
               "The messages you type into the chat assistant and the conversation so far. We use Google's free plan, under which Google may keep these messages, have people review them, and use them to improve its products. Google handles them under its own terms and privacy policy."
             ],
             [
+              "Microsoft (Clarity)",
+              "Records how visitors use this website, only for visitors who allow it",
+              "Pages viewed, clicks, scrolling, mouse movement, device and browser type, and approximate location. Typing in our forms and chat is hidden. Microsoft handles this under its own privacy statement."
+            ],
+            [
               "WhatsApp (Meta)",
               "Messaging, when we contact you on WhatsApp",
               "Your phone number and the messages we exchange. We use the standard WhatsApp app. Messages are sent by a person on our team, not by an automated system. WhatsApp is operated by Meta under its own privacy policy."
@@ -251,6 +267,10 @@ const sections = [
             [
               "Emails and WhatsApp messages with us",
               "24 months after our last contact with you, then deleted. Sooner if you ask."
+            ],
+            [
+              "Usage recordings (Microsoft Clarity, only if you allowed them)",
+              "Recordings are kept for 30 days. Summary figures such as heatmaps are kept for up to 13 months."
             ],
             [
               "Website request logs",
@@ -337,9 +357,10 @@ const sections = [
     body: (
       <>
         <KeyPoint>
-          <strong>This website sets no advertising, analytics or tracking cookies.</strong> It loads no scripts, fonts
-          or images from other companies. The only things it keeps in your browser are needed for features you use,
-          listed below, which is why there is no cookie banner.
+          <strong>This website sets no advertising cookies, and sets analytics cookies only if you allow them.</strong>{" "}
+          The only outside script is Microsoft Clarity, which loads only after you click Allow on the usage-recording
+          notice. Everything else this website keeps in your browser is needed for features you use, listed below. To
+          change your choice, use &quot;Cookie settings&quot; at the bottom of every page.
         </KeyPoint>
         <LegalTable
           head={["Cookie or storage", "Who gets it", "Purpose", "Lasts"]}
@@ -355,6 +376,18 @@ const sections = [
               "A visitor who uses the chat assistant",
               "Keeps the conversation while the browser tab is open, so it survives a page change. Never sent to us as stored data.",
               "Until the tab is closed"
+            ],
+            [
+              "_clck and _clsk (Microsoft Clarity cookies)",
+              "Only a visitor who clicks Allow on the usage-recording notice",
+              "_clck links your visits from the same browser with a random ID; _clsk groups the pages of one visit. Neither holds your name or contact details.",
+              "_clck 1 year, _clsk 1 day"
+            ],
+            [
+              "zugee-analytics-consent (local storage)",
+              "A visitor who answers the usage-recording notice",
+              "Remembers whether you allowed usage recording, so we don't ask again.",
+              "Until cleared"
             ],
             [
               "zugee-theme (local storage)",

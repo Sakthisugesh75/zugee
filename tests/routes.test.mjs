@@ -66,3 +66,14 @@ test("section page schema: breadcrumb, and the FAQPage only on /faq", () => {
   const contact = sitePageSchema({ name: "Book a demo", path: "/contact" }, SITE)["@graph"];
   assert.deepEqual(contact.map((n) => n["@type"]), ["BreadcrumbList"]);
 });
+
+test("the H1 on /how-it-works and /pricing names the search term; the homepage keeps its tagline", () => {
+  const how = read("components/home/HowWeWork.jsx");
+  assert.match(how, /headingLevel === "h1" \? \["How ZUGEE setup works:"/);
+  assert.match(how, /"No Disruption\. No Headaches\."/);
+  const pricing = read("components/home/PricingSection.jsx");
+  assert.match(pricing, /headingLevel === "h1" \? \["ZUGEE Pricing:"/);
+  assert.match(pricing, /"Get the Best Price"/);
+  assert.match(read("app/(marketing)/how-it-works/page.jsx"), /<HowWeWork headingLevel="h1"/);
+  assert.match(read("app/(marketing)/pricing/page.jsx"), /headingLevel="h1"/);
+});

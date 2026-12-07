@@ -168,6 +168,7 @@ export default function ContactSection({
               </div>
             ) : (
               <form
+                data-clarity-mask="True"
                 onSubmit={handleSubmit}
                 className="rounded-3xl border border-ink/[0.12] bg-surface/85 shadow-card-raised p-5 sm:p-10 space-y-5"
               >
