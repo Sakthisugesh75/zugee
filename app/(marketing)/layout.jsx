@@ -5,6 +5,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DeferredExtras from "@/components/layout/DeferredExtras";
+import { Analytics } from "@vercel/analytics/next";
 
 export default function MarketingLayout({ children }) {
   return (
@@ -15,6 +16,9 @@ export default function MarketingLayout({ children }) {
       {/* "Ask Tutu" assistant on every public page, and festival wishes during the dates in
           lib/festive.js. Loaded after the page is idle; in the layout, so a chat survives page changes. */}
       <DeferredExtras />
+      {/* Vercel Web Analytics: counts page views without cookies, so it needs no consent notice. Public
+          pages only (this layout); the admin portal is never counted. Disclosed in the Privacy Policy. */}
+      <Analytics />
     </div>
   );
 }

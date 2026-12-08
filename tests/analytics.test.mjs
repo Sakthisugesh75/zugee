@@ -1,0 +1,30 @@
+// tests/analytics.test.mjs
+// Analytics on the public site: Vercel Web Analytics (no cookies) and Microsoft Clarity (recordings).
+// Neither runs on the admin portal, Clarity never uses advertising storage, and typed text is masked.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const read = (p) => fs.readFileSync(path.join(import.meta.dirname, "..", p), "utf8");
+
+test("Clarity starts once, late, with advertising storage denied", () => {
+  const src = read("components/layout/ClarityLoader.jsx");
+  assert.equal((src.match(/Clarity\.init\(/g) || []).length, 1, "one init call");
+  assert.match(src, /ad_Storage: "denied", analytics_Storage: "granted"/);
+  assert.ok(!/ad_Storage: "granted"/.test(src), "never advertising storage");
+  // Only DeferredExtras (public layout, after the page is idle) mounts it, and only with a project ID.
+  assert.match(read("components/layout/DeferredExtras.jsx"), /CLARITY_PROJECT_ID && <ClarityLoader \/>/);
+});
+
+test("typing in the demo form and the chat is masked from recordings", () => {
+  assert.match(read("components/home/ContactSection.jsx"), /<form\s+data-clarity-mask="True"/);
+  assert.match(read("components/chat/ChatWidget.jsx"), /data-clarity-mask="True"/);
+});
+
+test("analytics run on public pages only, never the admin portal", () => {
+  assert.match(read("app/(marketing)/layout.jsx"), /<Analytics \/>/);
+  assert.match(read("app/(marketing)/layout.jsx"), /<DeferredExtras \/>/);
+  const root = read("app/layout.jsx");
+  assert.ok(!/@vercel\/analytics|DeferredExtras|ClarityLoader/.test(root), "not in the root layout, which also wraps /admin");
+});

@@ -102,19 +102,25 @@ const sections = [
             counts hold no names or messages and are deleted after two days.
           </li>
           <li>
-            <strong>Only if you click Allow on the usage-recording notice:</strong> Microsoft Clarity records how you
-            use the website, meaning the pages you view, clicks, scrolling and mouse movement, your type of device and
-            browser, and an approximate location (country) worked out from your IP address. What you type into the
-            demo form and the chat assistant is hidden from these recordings. We use them only to find and fix
-            problems with the website. You can withdraw at any time with &quot;Cookie settings&quot; at the bottom of
-            every page.
+            <strong>Visit counts (every visitor, no cookies):</strong> Vercel Web Analytics counts page views: the page
+            address, the site that linked you here, your country, and your type of device, browser and operating
+            system. It sets no cookies and stores nothing in your browser. To tell visits apart it uses a one-way code
+            made from your request that changes every day, so you cannot be followed from one day to the next. We see
+            only totals, never individual visitors.
+          </li>
+          <li>
+            <strong>Usage recordings:</strong> Microsoft Clarity records how visitors use the website, meaning the pages
+            you view, clicks, scrolling and mouse movement, your type of device and browser, and an approximate
+            location (country) worked out from your IP address. What you type into the demo form and the chat
+            assistant is hidden from these recordings. We use them only to find and fix problems with the website.
+            Most ad and tracker blockers stop Clarity; blocking cookies for this site stops it linking your visits.
           </li>
         </ul>
         <h3>What we do not collect</h3>
         <ul>
           <li>
-            We run no advertising scripts on this website, and no analytics unless you allow usage recording (see
-            above).
+            We run no advertising scripts on this website. The only analytics are the visit counts and usage
+            recordings described above.
           </li>
           <li>
             We never see or store card numbers, UPI PINs, net-banking passwords or OTPs. Payments reach our bank
@@ -184,8 +190,8 @@ const sections = [
             ],
             [
               "Vercel",
-              "Hosts this website and runs its server code",
-              "Every form submission passes through it on the way to the database. It also keeps request logs (IP address, browser type, time)."
+              "Hosts this website, runs its server code and counts page views (Vercel Web Analytics)",
+              "Every form submission passes through it on the way to the database. It also keeps request logs (IP address, browser type, time) and cookie-free visit counts (page, referring site, country, device and browser type)."
             ],
             [
               "Zoho Mail",
@@ -199,7 +205,7 @@ const sections = [
             ],
             [
               "Microsoft (Clarity)",
-              "Records how visitors use this website, only for visitors who allow it",
+              "Records how visitors use this website",
               "Pages viewed, clicks, scrolling, mouse movement, device and browser type, and approximate location. Typing in our forms and chat is hidden. Microsoft handles this under its own privacy statement."
             ],
             [
@@ -269,7 +275,7 @@ const sections = [
               "24 months after our last contact with you, then deleted. Sooner if you ask."
             ],
             [
-              "Usage recordings (Microsoft Clarity, only if you allowed them)",
+              "Usage recordings (Microsoft Clarity)",
               "Recordings are kept for 30 days. Summary figures such as heatmaps are kept for up to 13 months."
             ],
             [
@@ -357,10 +363,11 @@ const sections = [
     body: (
       <>
         <KeyPoint>
-          <strong>This website sets no advertising cookies, and sets analytics cookies only if you allow them.</strong>{" "}
-          The only outside script is Microsoft Clarity, which loads only after you click Allow on the usage-recording
-          notice. Everything else this website keeps in your browser is needed for features you use, listed below. To
-          change your choice, use &quot;Cookie settings&quot; at the bottom of every page.
+          <strong>This website sets no advertising cookies.</strong> Its only analytics cookies are the two Microsoft
+          Clarity cookies below, used to understand how visitors use the site. Vercel Web Analytics, our hosting
+          provider&apos;s visit counter, loads from this website and uses no cookies or browser storage. Everything
+          else this website keeps in your browser is needed for features you use, listed below. Most ad and tracker
+          blockers stop Clarity, and you can block or delete its cookies in your browser settings.
         </KeyPoint>
         <LegalTable
           head={["Cookie or storage", "Who gets it", "Purpose", "Lasts"]}
@@ -379,15 +386,9 @@ const sections = [
             ],
             [
               "_clck and _clsk (Microsoft Clarity cookies)",
-              "Only a visitor who clicks Allow on the usage-recording notice",
+              "Every visitor (Microsoft, for us)",
               "_clck links your visits from the same browser with a random ID; _clsk groups the pages of one visit. Neither holds your name or contact details.",
               "_clck 1 year, _clsk 1 day"
-            ],
-            [
-              "zugee-analytics-consent (local storage)",
-              "A visitor who answers the usage-recording notice",
-              "Remembers whether you allowed usage recording, so we don't ask again.",
-              "Until cleared"
             ],
             [
               "zugee-theme (local storage)",
