@@ -17,6 +17,15 @@ test("Clarity starts once, late, with advertising storage denied", () => {
   assert.match(read("components/layout/DeferredExtras.jsx"), /CLARITY_PROJECT_ID && <ClarityLoader \/>/);
 });
 
+test("Clarity records only the real site, not Vercel previews or local builds", async () => {
+  const { shouldRecordHost } = await import("../lib/clarity.js");
+  assert.equal(shouldRecordHost("www.getzugee.com"), true);
+  for (const host of ["zugee-7nphsj9z2-sakthisugesh75s-projects.vercel.app", "zugee.vercel.app", "localhost", "getzugee.com"]) {
+    assert.equal(shouldRecordHost(host), false, host);
+  }
+  assert.match(read("components/layout/ClarityLoader.jsx"), /shouldRecordHost\(window\.location\.hostname\)/);
+});
+
 test("typing in the demo form and the chat is masked from recordings", () => {
   assert.match(read("components/home/ContactSection.jsx"), /<form\s+data-clarity-mask="True"/);
   assert.match(read("components/chat/ChatWidget.jsx"), /data-clarity-mask="True"/);

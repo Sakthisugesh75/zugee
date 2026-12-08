@@ -7,13 +7,13 @@
 
 import { useEffect } from "react";
 import Clarity from "@microsoft/clarity";
-import { CLARITY_PROJECT_ID } from "@/lib/clarity";
+import { CLARITY_PROJECT_ID, shouldRecordHost } from "@/lib/clarity";
 
 let started = false;
 
 export default function ClarityLoader() {
   useEffect(() => {
-    if (started || !CLARITY_PROJECT_ID) return;
+    if (started || !CLARITY_PROJECT_ID || !shouldRecordHost(window.location.hostname)) return;
     started = true;
     Clarity.init(CLARITY_PROJECT_ID);
     Clarity.consentV2({ ad_Storage: "denied", analytics_Storage: "granted" });
