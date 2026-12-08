@@ -27,14 +27,29 @@ import { DEMO_FORM_BUSINESS_TYPES } from "@/lib/products";
 import { PLANS } from "@/lib/pricing";
 import { homePageSchema, serializeJsonLd } from "@/lib/structured-data";
 
+// The search terms people use (CRM, ERP, GST billing software) in the title, within 60 characters.
+const TITLE = "ZUGEE — CRM, ERP & GST Billing Software for Indian SMEs";
+const DESCRIPTION =
+  "ZUGEE makes industry-specific CRM, ERP and billing software for Indian SMEs: fleet, travel, water, real estate, schools, hospitals and more. Book a demo.";
+
 export const metadata = {
-  // The search terms people use (CRM, ERP, GST billing software) in the title, within 60 characters.
-  title: { absolute: "ZUGEE — CRM, ERP & GST Billing Software for Indian SMEs" },
-  description:
-    "ZUGEE makes industry-specific CRM, ERP and billing software for Indian SMEs: fleet, travel, water, real estate, schools, hospitals and more. Book a demo.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
     canonical: "/"
-  }
+  },
+  // The WhatsApp / Facebook / LinkedIn preview says what Google says. openGraph and twitter replace the
+  // root layout's objects, so every field is repeated.
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "ZUGEE",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: TITLE }],
+    locale: "en_IN",
+    type: "website"
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] }
 };
 
 // No prices are published on the site: pricing is quoted on a call. Only the plan names and what
