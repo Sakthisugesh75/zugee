@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DeferredExtras from "@/components/layout/DeferredExtras";
 import { Analytics } from "@vercel/analytics/next";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 export default function MarketingLayout({ children }) {
   return (
@@ -13,6 +14,7 @@ export default function MarketingLayout({ children }) {
       <Navbar />
       <main id="main-content" className="flex-1">{children}</main>
       <Footer />
+      <WhatsAppButton />
       {/* "Ask Tutu" assistant on every public page, and festival wishes during the dates in
           lib/festive.js. Loaded after the page is idle; in the layout, so a chat survives page changes. */}
       <DeferredExtras />

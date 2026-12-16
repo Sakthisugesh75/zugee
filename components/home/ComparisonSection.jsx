@@ -190,7 +190,7 @@ export default function ComparisonSection() {
                   <AlertTriangle className="w-3.5 h-3.5" />
                   {activeCategory.legacy.badge}
                 </span>
-                <span className="text-[11px] font-mono text-slate-500 uppercase">
+                <span className="text-[11px] font-mono text-slate-400 uppercase">
                   Legacy Pattern
                 </span>
               </div>

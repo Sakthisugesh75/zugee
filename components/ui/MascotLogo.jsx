@@ -60,7 +60,7 @@ export default function MascotLogo({
 
           {/* Subline - theme adaptive */}
           {showSubline && (
-            <span className={`text-[10px] sm:text-[11px] text-slate-400 light:text-slate-600 mt-0.5 sm:mt-1 whitespace-nowrap transition-colors ${sublineClassName}`}>
+            <span className={`text-[10px] sm:text-[11px] text-slate-400 mt-0.5 sm:mt-1 whitespace-nowrap transition-colors ${sublineClassName}`}>
               Systems Technologies Pvt. Ltd.
             </span>
           )}

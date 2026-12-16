@@ -16,9 +16,9 @@ import { createRateLimiter, getClientIp, retryAfterMinutes } from "@/lib/rate-li
 
 const WINDOW_MS = 15 * 60 * 1000;
 
-// Per-IP failed attempts.
+// Per-IP attempts (a successful login clears its IP's count).
 const ipFailures = createRateLimiter({ windowMs: WINDOW_MS, max: 5 });
-// Global cap on failed attempts across all IPs. Bounds brute force even if the
+// Global cap on attempts across all IPs (successful ones count too, harmlessly for one admin). Bounds brute force even if the
 // client IP header can be spoofed; the trade-off is a temporary lockout during an attack.
 const globalFailures = createRateLimiter({ windowMs: WINDOW_MS, max: 100 });
 const GLOBAL_KEY = "all";
@@ -40,21 +40,26 @@ export async function POST(request) {
   try {
     const ip = getClientIp(request);
 
+    // Read the body first: nothing below may await between checking the limits and counting this
+    // attempt. Otherwise a burst of simultaneous guesses would all pass the check before any of
+    // them was counted.
+    const body = await request.json().catch(() => null);
+    const password = body && typeof body.password === "string" ? body.password : "";
+
     const ipState = ipFailures.check(ip);
     if (ipState.limited) return lockedResponse(ipState.retryAfterMs);
     const globalState = globalFailures.check(GLOBAL_KEY);
     if (globalState.limited) return lockedResponse(globalState.retryAfterMs);
 
-    const body = await request.json().catch(() => null);
-    const password = body && typeof body.password === "string" ? body.password : "";
-
     if (!password) {
       return NextResponse.json({ success: false, error: "Password is required." }, { status: 400 });
     }
 
+    // Count the attempt before verifying it; a correct password clears the per-IP count below.
+    const result = ipFailures.hit(ip);
+    globalFailures.hit(GLOBAL_KEY);
+
     if (!verifyAdminPassword(password)) {
-      const result = ipFailures.hit(ip);
-      globalFailures.hit(GLOBAL_KEY);
       return NextResponse.json(
         {
           success: false,

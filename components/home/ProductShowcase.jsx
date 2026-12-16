@@ -243,7 +243,7 @@ export default function ProductShowcase() {
           }}
         />
       </div>
-      <span className="text-sm font-mono text-slate-500 min-w-[2ch]">
+      <span className="text-sm font-mono text-slate-400 min-w-[2ch]">
         {String(total).padStart(2, "0")}
       </span>
     </div>
@@ -364,21 +364,28 @@ export default function ProductShowcase() {
           <div className="hidden lg:flex">{counter}</div>
 
           {/* Subtle Quick-Jump Indicator Pills */}
-          <div className="flex justify-center gap-1.5 flex-wrap max-w-lg">
+          {/* Each dot sits in a 24px tap target (WCAG target size); the visible dot stays small. */}
+          <div className="flex justify-center flex-wrap max-w-lg">
             {SHOWCASE_PRODUCTS.map((p, i) => (
               <button
                 key={p.slug}
                 type="button"
                 onClick={() => goTo(i)}
                 aria-label={`Go to ${p.name}`}
-                className="rounded-full transition-all duration-300 cursor-pointer"
-                style={{
-                  width: i === activeIndex ? "24px" : "6px",
-                  height: "6px",
-                  background: i === activeIndex ? activeAccent.accent : "color-mix(in srgb, var(--color-ink) 18%, transparent)",
-                  boxShadow: i === activeIndex ? `0 0 12px ${activeAccent.accent}` : "none",
-                }}
-              />
+                aria-current={i === activeIndex ? "true" : undefined}
+                className="h-6 min-w-6 px-[3px] inline-flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block rounded-full transition-all duration-300"
+                  style={{
+                    width: i === activeIndex ? "24px" : "6px",
+                    height: "6px",
+                    background: i === activeIndex ? activeAccent.accent : "color-mix(in srgb, var(--color-ink) 18%, transparent)",
+                    boxShadow: i === activeIndex ? `0 0 12px ${activeAccent.accent}` : "none",
+                  }}
+                />
+              </button>
             ))}
           </div>
         </div>

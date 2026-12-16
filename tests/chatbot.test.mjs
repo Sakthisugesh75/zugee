@@ -574,3 +574,13 @@ test("replies: only safe Markdown links become links (https, site paths, #anchor
   // An unsafe link keeps its text and loses the link.
   assert.deepEqual(richSegments("[click](javascript:alert(1))"), [{ text: "click", bold: false }, { text: ")", bold: false }]);
 });
+
+test("a long earlier assistant reply is shortened, not rejected", async () => {
+  const { validateChatRequest, CHAT_LIMITS } = await import("../lib/chatbot/validate.js");
+  const long = "x".repeat(CHAT_LIMITS.assistantChars + 500);
+  const r = validateChatRequest({ messages: [{ role: "user", content: "Hi" }, { role: "assistant", content: long }, { role: "user", content: "And pricing?" }] });
+  assert.equal(r.ok, true);
+  assert.equal(r.messages[1].content.length, CHAT_LIMITS.assistantChars);
+  // A visitor's own over-long message is still refused.
+  assert.equal(validateChatRequest({ messages: [{ role: "user", content: "y".repeat(CHAT_LIMITS.userChars + 1) }] }).ok, false);
+});

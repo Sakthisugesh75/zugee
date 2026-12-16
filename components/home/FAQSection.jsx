@@ -65,7 +65,7 @@ export default function FAQSection({
 
       {/* Roadmap freshness note (item #10) */}
       {showRoadmapNote && (
-        <p className="mt-8 text-center text-[11px] text-slate-600 font-mono tracking-wider uppercase">
+        <p className="mt-8 text-center text-[11px] text-slate-400 font-mono tracking-wider uppercase">
           Feature roadmap updated {FEATURE_ROADMAP_UPDATED}
         </p>
       )}

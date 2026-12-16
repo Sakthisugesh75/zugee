@@ -183,7 +183,7 @@ export default function HowWeWork({ headingLevel = "h2" }) {
 
           <SmoothScrollLink
             targetId="contact"
-            className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-cyan-500 hover:bg-cyan-400 transition-colors shrink-0 shadow-md"
+            className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-cyan-700 hover:bg-cyan-600 transition-colors shrink-0 shadow-md"
           >
             Start Your Onboarding
           </SmoothScrollLink>

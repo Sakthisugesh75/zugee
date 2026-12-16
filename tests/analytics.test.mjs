@@ -37,3 +37,13 @@ test("analytics run on public pages only, never the admin portal", () => {
   const root = read("app/layout.jsx");
   assert.ok(!/@vercel\/analytics|DeferredExtras|ClarityLoader/.test(root), "not in the root layout, which also wraps /admin");
 });
+
+test("Supabase key check: secret keys pass, publishable and anon keys are named as wrong", async () => {
+  const { serviceKeyProblem } = await import("../lib/supabase.js");
+  const jwt = (role) => ["e30", Buffer.from(JSON.stringify({ role })).toString("base64url"), "sig"].join(".");
+  assert.equal(serviceKeyProblem("sb_secret_abc"), null);
+  assert.equal(serviceKeyProblem(jwt("service_role")), null);
+  assert.match(serviceKeyProblem("sb_publishable_abc"), /publishable/);
+  assert.match(serviceKeyProblem(jwt("anon")), /"anon" key/);
+  assert.match(serviceKeyProblem("garbage"), /doesn't look like/);
+});

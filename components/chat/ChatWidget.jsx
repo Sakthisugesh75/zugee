@@ -389,7 +389,7 @@ export default function ChatWidget() {
                 WhatsApp us
               </a>
             </div>
-            <p className="mt-1.5 text-[10px] leading-snug text-slate-500">
+            <p className="mt-1.5 text-[10px] leading-snug text-slate-400">
               AI assistant · may make mistakes · don&apos;t share sensitive info.{" "}
               <Link href="/privacy" className="underline underline-offset-2 hover:text-slate-300">Privacy</Link>
             </p>

@@ -99,3 +99,19 @@ test("an unusual rate is calculated but flagged", () => {
   assert.equal(r.interState.igst, "₹14.00");
   assert.ok(r.warnings.some((w) => /not a common GST rate/.test(w)));
 });
+
+test("0.25% GST splits into two 0.125% halves, not 0.13% each", () => {
+  // Regression: halving the rate before rounding to basis points charged 0.13% per half (₹260 on ₹1,00,000).
+  const r = calculateGstInvoice({ lines: [{ quantity: 1, unitPrice: 100000, gstRatePercent: 0.25 }] });
+  assert.equal(r.paise.cgstPaise, 12500);
+  assert.equal(r.paise.sgstPaise, 12500);
+  assert.equal(r.paise.igstPaise, 25000);
+  assert.equal(r.intraState.total, r.interState.total);
+});
+
+test("a discount that isn't a number is rejected, never shown as ₹NaN", () => {
+  assert.throws(
+    () => calculateGstInvoice({ lines: [{ quantity: 1, unitPrice: 100, discountPercent: Number.NaN, gstRatePercent: 18 }] }),
+    GstInputError
+  );
+});

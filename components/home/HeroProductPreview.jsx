@@ -251,7 +251,7 @@ export default function HeroProductPreview() {
                       <span className={`px-2 py-0.5 rounded-full border text-[10px] sm:text-[11px] font-semibold whitespace-nowrap ${PILL_TONE[row.pillTone]}`}>
                         {row.pill}
                       </span>
-                      <span className="font-mono text-slate-500 whitespace-nowrap">{row.time}</span>
+                      <span className="font-mono text-slate-400 whitespace-nowrap">{row.time}</span>
                     </div>
                   </div>
 
@@ -392,7 +392,7 @@ export default function HeroProductPreview() {
           <span>What the driver taps on the phone shows up in the office — no re-entry.</span>
         </div>
         {/* Says "sample data" so the made-up amounts and names above are never read as real customer data. */}
-        <span className="font-mono text-slate-500 font-semibold shrink-0">Sample data · Click any row or tab</span>
+        <span className="font-mono text-slate-400 font-semibold shrink-0">Sample data · Click any row or tab</span>
       </div>
     </div>
   );

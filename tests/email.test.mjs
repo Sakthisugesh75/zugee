@@ -102,7 +102,10 @@ test("buildLeadConfirmationPayload creates customer confirmation email", () => {
   assert.ok(payload);
   assert.equal(payload.to, "priya@example.com");
   assert.ok(payload.subject.includes("ZUG-CONFIRM01"));
-  assert.ok(payload.html.includes("Priya Sharma"));
+  // The typed name is left out: the email goes to whatever address was typed, so free text in it
+  // would let anyone send their own words from our address.
+  assert.ok(!payload.html.includes("Priya Sharma"));
+  assert.ok(!payload.text.includes("Priya Sharma"));
   assert.ok(payload.html.includes("+91 9876500000"));
 });
 
@@ -360,7 +363,7 @@ test("confirmation email escapes HTML in every visitor-supplied field", () => {
   const { html, text, to } = buildLeadConfirmationPayload(HOSTILE_LEAD);
 
   assert.equal(to, HOSTILE_LEAD.email);
-  assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"), "name");
+  assert.ok(!html.includes("onerror") && !text.includes("onerror"), "the typed name is not in the email at all");
   assert.ok(html.includes("&quot;&gt;&lt;script&gt;alert(&quot;phone&quot;)&lt;/script&gt;"), "phone");
   assert.ok(html.includes("&lt;b&gt;fleet&lt;/b&gt;"), "business type");
 
@@ -370,7 +373,6 @@ test("confirmation email escapes HTML in every visitor-supplied field", () => {
   for (const tag of tagNames(html)) {
     assert.ok(TEMPLATE_TAGS.has(tag), `unexpected <${tag}> in confirmation HTML`);
   }
-  assert.ok(text.includes(HOSTILE_LEAD.name));
 });
 
 test("ordinary lead values pass through the HTML unchanged", () => {
