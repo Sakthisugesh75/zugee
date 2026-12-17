@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-tds-on-lorry-hire.jpg',
+    chip: 'Fleet & Transport',
+    title: 'TDS on Lorry Hire',
+    subtitle: 'Rates, limits and the 10-lorry rule (2026)',
+  },
+  {
     file: 'blog-lr-format.jpg',
     chip: 'Fleet & Transport',
     title: 'LR Format (Bilty)',

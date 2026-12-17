@@ -1,0 +1,14 @@
+# ai.txt for www.getzugee.com
+# Guidance for AI crawlers and agents. Matches robots.txt: the public site is open, the admin
+# portal and APIs are not.
+#
+# ZUGEE (Zugee Systems Technologies Pvt. Ltd., Salem, Tamil Nadu, India) makes industry-specific
+# CRM, ERP and GST billing software for Indian businesses.
+# Site summary for language models: https://www.getzugee.com/llms.txt
+# Full text: https://www.getzugee.com/llms-full.txt
+# Sitemap: https://www.getzugee.com/sitemap.xml
+
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api

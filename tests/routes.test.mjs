@@ -70,10 +70,25 @@ test("section page schema: breadcrumb, and the FAQPage only on /faq", () => {
 test("the H1 on /how-it-works and /pricing names the search term; the homepage keeps its tagline", () => {
   const how = read("components/home/HowWeWork.jsx");
   assert.match(how, /headingLevel === "h1" \? \["How ZUGEE setup works:"/);
-  assert.match(how, /"No Disruption\. No Headaches\."/);
+  assert.match(how, /"How Does ZUGEE", "Set Up Your Software\?"/);
   const pricing = read("components/home/PricingSection.jsx");
   assert.match(pricing, /headingLevel === "h1" \? \["ZUGEE Pricing:"/);
   assert.match(pricing, /"Get the Best Price"/);
   assert.match(read("app/(marketing)/how-it-works/page.jsx"), /<HowWeWork headingLevel="h1"/);
   assert.match(read("app/(marketing)/pricing/page.jsx"), /headingLevel="h1"/);
+});
+
+test("/how-it-works carries a HowTo built from the rendered setup steps", async () => {
+  const { onboardingHowToSchema } = await import("../lib/structured-data.js");
+  const { ONBOARDING_STEPS } = await import("../lib/site-content.js");
+  const howTo = onboardingHowToSchema("https://www.example.com");
+  assert.equal(howTo["@type"], "HowTo");
+  assert.deepEqual(howTo.step.map((s) => s.name), ONBOARDING_STEPS.map((s) => s.title));
+  assert.match(read("app/(marketing)/how-it-works/page.jsx"), /withHowTo: true/);
+});
+
+test("ai.txt keeps the same rules as robots.txt", () => {
+  const ai = read("public/.well-known/ai.txt");
+  assert.match(ai, /Disallow: \/admin/);
+  assert.match(ai, /Disallow: \/api/);
 });

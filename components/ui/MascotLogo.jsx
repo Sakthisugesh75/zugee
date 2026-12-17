@@ -19,8 +19,9 @@ export default function MascotLogo({
   preload = false,
   sublineClassName = "",
   className = "",
-  // Alt text for the "Z" icon. By default it is decorative next to the wordmark (which already
-  // says ZUGEE) and "ZUGEE" on its own; the footer passes "ZUGEE logo" (SEO brief).
+  // Alt text for the "Z" icon: "ZUGEE" by default (the footer passes "ZUGEE logo", SEO brief). The
+  // printed wordmark beside it is hidden from screen readers, so the name is announced once while
+  // the image still carries a real alt text for crawlers and content checkers.
   alt
 }) {
   // Responsive sizing - larger default for better visibility
@@ -42,7 +43,7 @@ export default function MascotLogo({
       >
         <Image
           src="/zugee-logo-icon.png"
-          alt={alt ?? (showWordmark ? "" : "ZUGEE")}
+          alt={alt ?? "ZUGEE"}
           width={logoSize}
           height={logoSize}
           className="object-contain transition-transform duration-300 group-hover:scale-105"
@@ -53,8 +54,8 @@ export default function MascotLogo({
       {/* Wordmark */}
       {showWordmark && (
         <div className="flex flex-col justify-center leading-none">
-          {/* ZUGEE - Single unified wordmark with Michroma font */}
-          <div className={`${wordmarkClasses[wordmarkSize]} ${michroma.className} font-normal tracking-[0.04em] uppercase text-fg transition-colors select-none`}>
+          {/* ZUGEE - Single unified wordmark with Michroma font (the image alt already says it) */}
+          <div aria-hidden="true" className={`${wordmarkClasses[wordmarkSize]} ${michroma.className} font-normal tracking-[0.04em] uppercase text-fg transition-colors select-none`}>
             ZUGEE
           </div>
 

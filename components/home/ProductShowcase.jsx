@@ -278,7 +278,8 @@ export default function ProductShowcase() {
             Our Products
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight mb-4 leading-tight">
-            Software built around your business
+            {/* Phrased as the question visitors ask AI assistants (AEO). */}
+            Which ZUGEE product fits your business?
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-4">
             From CRM and billing to fleet, travel, education and operations — pick the ZUGEE product built for your kind of business.

@@ -55,16 +55,19 @@ export default function Hero() {
               for Indian Businesses
             </span>
           </h1>
-          <p className="mt-5 text-lg sm:text-xl md:text-2xl font-bold text-fg tracking-tight">
+          {/* A tagline, not a paragraph: the first paragraph below is the page's direct answer to
+              "what is ZUGEE?", which AI answer engines quote. */}
+          <div className="mt-5 text-lg sm:text-xl md:text-2xl font-bold text-fg tracking-tight">
             Specialised software for your industry, set up for you in 14 days.
-          </p>
+          </div>
         </div>
 
         {/* Subhead Value Proposition */}
         <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto text-center leading-relaxed mb-8">
-          Running your business on WhatsApp, Excel and Tally means re-entering the same details and chasing staff for updates.
-          ZUGEE makes a separate product for each industry — fleet, travel, water supply, real estate, manufacturing, schools and more.
-          Our team sets yours up, moves your data across and trains your staff.
+          ZUGEE is a software company in Salem, Tamil Nadu, that makes a separate CRM, ERP and GST billing product for each
+          kind of Indian business: fleet and transport, travel, water supply, real estate, garment manufacturing, schools,
+          colleges, PGs, resorts and hospitals. Instead of re-entering the same details across WhatsApp, Excel and Tally, you
+          work in one system built for your trade. Our team sets it up in 14 days, moves your data across and trains your staff.
         </p>
 
         {/* Action Buttons */}

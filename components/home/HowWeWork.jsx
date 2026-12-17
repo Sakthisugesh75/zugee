@@ -20,7 +20,7 @@ export default function HowWeWork({ headingLevel = "h2" }) {
   const Heading = headingLevel;
   // On its own page the H1 names what people search for; the homepage keeps its tagline.
   const [headingLead, headingAccent] =
-    headingLevel === "h1" ? ["How ZUGEE setup works:", "Live in 14 Days."] : ["No Disruption. No Headaches.", "How We Onboard You."];
+    headingLevel === "h1" ? ["How ZUGEE setup works:", "Live in 14 Days."] : ["How Does ZUGEE", "Set Up Your Software?"];
   const [visibleSteps, setVisibleSteps] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef(null);

@@ -33,7 +33,7 @@ export default function HowItWorksPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(sitePageSchema({ name: "How it works", path: "/how-it-works" })) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(sitePageSchema({ name: "How it works", path: "/how-it-works", withHowTo: true })) }}
       />
       {/* Clears the fixed navbar; the section itself starts with its own padding. */}
       <div className="pt-12 md:pt-16 bg-canvas-alt" aria-hidden="true" />
