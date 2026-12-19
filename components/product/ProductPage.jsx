@@ -237,6 +237,12 @@ export default function ProductPage({ product, page }) {
                   </li>
                 ))}
               </ul>
+              {/* Clarity (Dec 2026): a fleet visitor left this page for /how-it-works to find the setup steps,
+                  which sit far below. This jumps straight to them. */}
+              <a href="#setup" className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 mb-5">
+                How the 14-day setup works
+                <ArrowRight className="w-4 h-4 rotate-90" aria-hidden="true" />
+              </a>
 
               <p className="text-sm text-slate-400 leading-relaxed">
                 {product.name} is separate software with its own login and its own data.
@@ -424,7 +430,7 @@ export default function ProductPage({ product, page }) {
       </section>
 
       {/* ================= 14-DAY SETUP ================= */}
-      <section className="py-20 sm:py-28 bg-canvas border-b border-ink/[0.06]">
+      <section id="setup" className="py-20 sm:py-28 bg-canvas border-b border-ink/[0.06] scroll-mt-[80px]">
         <div className="container max-w-6xl mx-auto px-4 sm:px-6">
           <SectionHeader eyebrow="14-day setup" title={`Live on ${product.name} in 14 days`}>
             Our team does the setup work, so your business keeps running while you switch.

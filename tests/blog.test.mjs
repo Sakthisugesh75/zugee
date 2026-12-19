@@ -173,7 +173,11 @@ test("'Read next' links point at a published post or a product page", () => {
     "/tools/gst-calculator"
   ]);
   for (const post of BLOG_POSTS) {
-    for (const block of post.blocks.filter((b) => b.type === "link")) {
+    const hrefs = [
+      ...post.blocks.filter((b) => b.type === "link"),
+      ...post.blocks.filter((b) => b.type === "nextStep").flatMap((b) => b.links)
+    ];
+    for (const block of hrefs) {
       assert.ok(targets.has(block.href), `${post.slug}: ${block.href} is not a live page`);
       assert.notEqual(block.href, postPath(post), `${post.slug}: links to itself`);
     }

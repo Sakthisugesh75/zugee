@@ -193,6 +193,22 @@ function Block({ block }) {
           </ul>
         </aside>
       );
+    case "nextStep":
+      // A short box right after a download: the reader has what they came for, so offer the next step.
+      return (
+        <aside className="mb-10 p-5 sm:p-6 rounded-2xl bg-card border border-line shadow-card">
+          <p className="text-base sm:text-lg font-bold text-fg mb-2">{block.heading}</p>
+          <p className="text-base text-slate-300 leading-relaxed mb-4">{block.text}</p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2 m-0">
+            {block.links.map((link) => (
+              <Link key={link.href} href={link.href} className="inline-flex items-center gap-2 font-semibold text-cyan-400 hover:text-cyan-300 hover:underline">
+                <span>{link.text}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+            ))}
+          </p>
+        </aside>
+      );
     case "link":
       return (
         <p className="mb-8">
