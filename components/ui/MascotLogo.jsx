@@ -3,11 +3,12 @@
 // The "Z" stands on its own (no ring or frame), so it reads the same on light and dark pages.
 
 import Image from "next/image";
-import { Michroma } from "next/font/google";
+import localFont from "next/font/local";
 
-const michroma = Michroma({
+// Self-hosted (app/fonts, see app/layout.jsx), so builds never fetch Google Fonts.
+const michroma = localFont({
+  src: "../../app/fonts/michroma-latin.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-michroma",
   display: "swap"
 });

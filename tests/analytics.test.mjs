@@ -47,3 +47,13 @@ test("Supabase key check: secret keys pass, publishable and anon keys are named 
   assert.match(serviceKeyProblem(jwt("anon")), /"anon" key/);
   assert.match(serviceKeyProblem("garbage"), /doesn't look like/);
 });
+
+test("fonts are self-hosted: no build-time Google Fonts download", () => {
+  // A fresh Vercel build failed inside next/font/google on 2026-12-19; local files can't.
+  for (const file of ["app/layout.jsx", "components/ui/MascotLogo.jsx"]) {
+    assert.ok(!/from "next\/font\/google"/.test(read(file)), `${file} imports next/font/google`);
+  }
+  for (const font of ["plus-jakarta-sans-latin", "jetbrains-mono-latin", "michroma-latin"]) {
+    assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "app", "fonts", `${font}.woff2`)), font);
+  }
+});

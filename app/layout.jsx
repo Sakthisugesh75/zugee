@@ -1,23 +1,26 @@
 ﻿// app/layout.jsx
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { searchVerification, SITE_URL } from "@/lib/site";
 import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
 import { organizationSchema, serializeJsonLd } from "@/lib/structured-data";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Self-hosted (app/fonts/*.woff2, the Google Fonts latin files, SIL Open Font License), so builds
+// never fetch Google Fonts: on 19 Dec 2026 a fresh Vercel build failed inside next/font/google
+// ("queries have exactly one entry"). One variable file per family covers every weight used.
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"]
+  weight: "400 800"
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
   variable: "--font-mono",
   display: "swap",
-  weight: ["400", "500", "600", "700"]
+  weight: "400 700"
 });
 
 // The homepage's <title>, so og:title and twitter:title match it (SEO brief).
