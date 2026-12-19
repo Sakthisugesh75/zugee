@@ -12,7 +12,8 @@
     "indexnow": "node scripts/indexnow.mjs",
     "chat:eval": "node scripts/chat-eval.mjs",
     "knowledge:build": "node scripts/build-ask-zugee-knowledge.mjs",
-    "og:generate": "node scripts/generate-og-images.mjs"
+    "og:generate": "node scripts/generate-og-images.mjs",
+    "diagrams:generate": "node scripts/generate-diagrams.mjs"
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",
