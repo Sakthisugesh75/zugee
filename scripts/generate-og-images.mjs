@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-e-way-bill-for-transporters.jpg',
+    chip: 'Fleet & Transport',
+    title: 'E-Way Bill Guide',
+    subtitle: 'Rules, validity and mistakes, for transporters',
+  },
+  {
     file: 'blog-what-is-transport-management-software.jpg',
     chip: 'Fleet & Transport',
     title: 'What Is a TMS?',
