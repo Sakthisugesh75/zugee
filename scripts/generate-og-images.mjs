@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-fleet-management-software-cost.jpg',
+    chip: 'Fleet & Transport',
+    title: 'Fleet Software Cost',
+    subtitle: 'What drives the price, and how to compare quotes',
+  },
+  {
     file: 'blog-what-is-fleet-management-software.jpg',
     chip: 'Fleet & Transport',
     title: 'What Is Fleet Software?',
