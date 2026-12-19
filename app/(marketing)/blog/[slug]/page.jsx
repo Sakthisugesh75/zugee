@@ -139,16 +139,13 @@ export default async function BlogPostPage({ params }) {
 
             <PostBody blocks={post.blocks} />
 
-            {/* Transport-management guides point at Zugetics (Coming Soon) instead of a product for sale:
-                the box says so and links to its page, which has the demo and WhatsApp early access. */}
+            {/* Transport-management guides point at Zugetics (Coming Soon) instead of a product for sale.
+                No badge: the box's own heading or text says it is not available yet (tests/zugetics.test.mjs). */}
             {post.zugeticsCta && (
               <aside
                 aria-labelledby="post-cta-heading"
                 className="mt-12 p-6 sm:p-8 rounded-3xl bg-card border border-amber-400/40 shadow-card relative overflow-hidden"
               >
-                <span className="relative inline-flex items-center px-2.5 py-1 mb-3 rounded-full bg-amber-400/10 border border-amber-400/40 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-400">
-                  Coming soon
-                </span>
                 <h2 id="post-cta-heading" className="relative text-2xl sm:text-3xl font-extrabold text-fg tracking-tight leading-tight mb-3">
                   {post.zugeticsCta.heading}
                 </h2>
