@@ -155,6 +155,24 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-what-is-fleet-management-software.jpg',
+    chip: 'Fleet & Transport',
+    title: 'What Is Fleet Software?',
+    subtitle: 'Meaning, types and who needs it',
+  },
+  {
+    file: 'blog-excel-vs-fleet-management-software.jpg',
+    chip: 'Fleet & Transport',
+    title: 'Excel vs Fleet Software',
+    subtitle: 'An honest comparison, and when to switch',
+  },
+  {
+    file: 'blog-how-to-manage-transport-business.jpg',
+    chip: 'Fleet & Transport',
+    title: 'Run a Transport Business',
+    subtitle: 'The complete guide: LRs, trips, profit, TDS, billing',
+  },
+  {
     file: 'blog-tds-on-lorry-hire.jpg',
     chip: 'Fleet & Transport',
     title: 'TDS on Lorry Hire',

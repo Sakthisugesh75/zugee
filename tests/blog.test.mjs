@@ -168,7 +168,9 @@ test("'Read next' links point at a published post or a product page", () => {
   const targets = new Set([
     ...publishedPosts().map(postPath),
     ...PRODUCTS.map(productPagePath).filter(Boolean),
-    "/transport-management-software" // Zugetics Coming Soon page (lib/zugetics.js)
+    "/transport-management-software", // Zugetics Coming Soon page (lib/zugetics.js)
+    "/tools/truck-trip-profit-calculator", // free tools (lib/tools.js)
+    "/tools/gst-calculator"
   ]);
   for (const post of BLOG_POSTS) {
     for (const block of post.blocks.filter((b) => b.type === "link")) {
