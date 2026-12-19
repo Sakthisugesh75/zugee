@@ -64,11 +64,7 @@ export default function ZugeticsPage() {
               <li aria-current="page" className="text-slate-200 font-medium">Zugetics</li>
             </ol>
           </nav>
-          <p className="mb-5">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/40 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-amber-400">
-              Coming soon
-            </span>
-          </p>
+          {/* No badge: the intro right below says "It is not available yet" (tests/zugetics.test.mjs). */}
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-fg leading-[1.1] mb-5 max-w-4xl">{ZUGETICS.h1}</h1>
           <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl mb-8">{ZUGETICS.intro}</p>
           <Ctas />

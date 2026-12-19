@@ -73,3 +73,7 @@ test("Zugetics cluster guides never claim Zugetics is available, and its page li
   for (const post of cluster) assert.ok(listed.includes(post.slug));
   assert.match(read("app/(marketing)/transport-management-software/page.jsx"), /zugeticsGuides\(\)/);
 });
+
+test("the Zugetics page intro still says it is not available yet (the hero has no badge)", () => {
+  assert.match(ZUGETICS.intro, /not available yet/i);
+});
