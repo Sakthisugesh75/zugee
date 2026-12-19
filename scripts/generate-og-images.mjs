@@ -155,6 +155,18 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-what-is-transport-management-software.jpg',
+    chip: 'Fleet & Transport',
+    title: 'What Is a TMS?',
+    subtitle: 'Transport management software, explained',
+  },
+  {
+    file: 'blog-market-lorry-hire.jpg',
+    chip: 'Fleet & Transport',
+    title: 'Market Lorry Hire',
+    subtitle: 'Advances, balances, POD, TDS and a hire register',
+  },
+  {
     file: 'blog-fleet-management-software-cost.jpg',
     chip: 'Fleet & Transport',
     title: 'Fleet Software Cost',

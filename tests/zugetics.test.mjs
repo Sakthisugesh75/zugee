@@ -57,3 +57,19 @@ test("the page is linked: sitemap, footer, llms.txt, and the demo is the ZUGEE s
   assert.equal(ZUGETICS_DEMO_URL, "https://zugetics.getzugee.com");
   assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "app", "(marketing)", "transport-management-software", "page.jsx")));
 });
+
+test("Zugetics cluster guides never claim Zugetics is available, and its page lists them", async () => {
+  const { BLOG_POSTS, zugeticsGuides } = await import("../lib/blog.js");
+  const cluster = BLOG_POSTS.filter((p) => p.zugeticsCta);
+  assert.ok(cluster.length >= 2, "at least two Zugetics guides");
+  for (const post of cluster) {
+    // Answers only: FAQ questions such as "Is Zugetics available?" are answered "Not yet".
+    const text = JSON.stringify([post.zugeticsCta, post.blocks.map((b) => (b.type === "faq" ? b.items.map((i) => i.a) : b))]);
+    assert.ok(!/\b(now available|available now|live now|is live|sign up today|buy now)\b/i.test(text), `${post.slug} claims availability`);
+    assert.match(text, /not available yet|coming soon/i, `${post.slug} says Zugetics is coming soon`);
+    assert.ok(post.blocks.some((b) => b.type === "link" && b.href === ZUGETICS_PATH), `${post.slug} links to the Zugetics page`);
+  }
+  const listed = zugeticsGuides().map((p) => p.slug);
+  for (const post of cluster) assert.ok(listed.includes(post.slug));
+  assert.match(read("app/(marketing)/transport-management-software/page.jsx"), /zugeticsGuides\(\)/);
+});

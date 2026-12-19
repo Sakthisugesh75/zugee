@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, MessageCircle } from "lucide-react";
 import { ZUGETICS, ZUGETICS_DEMO_URL, ZUGETICS_EARLY_ACCESS_URL, ZUGETICS_PATH, zugeticsSchema } from "@/lib/zugetics";
 import { serializeJsonLd } from "@/lib/structured-data";
+import { postPath, zugeticsGuides } from "@/lib/blog";
 
 const OG_IMAGE = "/og/transport-management-software.jpg";
 
@@ -123,6 +124,19 @@ export default function ZugeticsPage() {
               <Link href="/blog/trip-sheet-format" className="text-cyan-400 hover:underline">trip sheet format</Link>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="guides" className="py-16 md:py-20 bg-canvas border-t border-ink/[0.06]">
+        <div className="w-full max-w-3xl mx-auto px-4 sm:px-6">
+          <h2 id="guides" className={H2}>Guides for transporters</h2>
+          <ul className="space-y-3 list-none p-0 m-0">
+            {zugeticsGuides().map((post) => (
+              <li key={post.slug}>
+                <Link href={postPath(post)} className="text-cyan-400 hover:underline font-semibold">{post.title}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

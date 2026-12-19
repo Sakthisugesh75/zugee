@@ -10,6 +10,7 @@ import { formatPostDate, getPost, postHeadings, postPageSchema, postPath, publis
 import { PRODUCTS, productPagePath } from "@/lib/products";
 import { serializeJsonLd } from "@/lib/structured-data";
 import { FEED_ALTERNATE_TYPES } from "@/lib/feed";
+import { ZUGETICS_PATH } from "@/lib/zugetics";
 
 export const dynamicParams = false;
 
@@ -138,7 +139,28 @@ export default async function BlogPostPage({ params }) {
 
             <PostBody blocks={post.blocks} />
 
-            {product && productPath && post.cta && (
+            {/* Transport-management guides point at Zugetics (Coming Soon) instead of a product for sale:
+                the box says so and links to its page, which has the demo and WhatsApp early access. */}
+            {post.zugeticsCta && (
+              <aside
+                aria-labelledby="post-cta-heading"
+                className="mt-12 p-6 sm:p-8 rounded-3xl bg-card border border-amber-400/40 shadow-card relative overflow-hidden"
+              >
+                <span className="relative inline-flex items-center px-2.5 py-1 mb-3 rounded-full bg-amber-400/10 border border-amber-400/40 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-400">
+                  Coming soon
+                </span>
+                <h2 id="post-cta-heading" className="relative text-2xl sm:text-3xl font-extrabold text-fg tracking-tight leading-tight mb-3">
+                  {post.zugeticsCta.heading}
+                </h2>
+                <p className="relative text-base sm:text-lg text-slate-300 leading-relaxed mb-6">{post.zugeticsCta.text}</p>
+                <Link href={ZUGETICS_PATH} className="relative btn-primary text-base !py-3.5 !px-8">
+                  <span>See Zugetics and join early access</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </aside>
+            )}
+
+            {!post.zugeticsCta && product && productPath && post.cta && (
               <aside
                 aria-labelledby="post-cta-heading"
                 className="mt-12 p-6 sm:p-8 rounded-3xl bg-card border border-cyan-400/30 shadow-card relative overflow-hidden"

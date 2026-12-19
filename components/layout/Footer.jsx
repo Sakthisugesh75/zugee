@@ -41,7 +41,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-canvas via-canvas-alt to-canvas-alt border-t border-ink/[0.12] pt-16 pb-12 text-slate-400 overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-canvas via-canvas-alt to-canvas-alt border-t border-ink/[0.12] pt-16 pb-28 sm:pb-48 text-slate-400 overflow-hidden">
+      {/* pb-28 / sm:pb-48: the last row (copyright, legal links, Back to top) stays clear of the floating
+          "WhatsApp us" (bottom-left) and "Ask Tutu" (bottom-right) buttons. */}
       {/* Subtle glow effect */}
       <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/[0.02] via-transparent to-transparent pointer-events-none" />
       
