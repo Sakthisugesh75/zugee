@@ -18,6 +18,9 @@ import {
   CAB_TRIP_SHEET_FIELDS,
   DAILY_TRIP_SHEET,
   DAILY_TRIP_SHEET_PDF,
+  FREIGHT_BILL_FIELDS,
+  FREIGHT_BILL_IMAGE,
+  FREIGHT_BILL_PDF,
   LR_FIELDS,
   LR_IMAGE,
   LR_PDF,
@@ -202,6 +205,17 @@ const DOCUMENTS = [
       sub: "Consignment note for goods carried by road. Print four copies: consignor, consignee, driver and office.",
       body: formTable(LR_FIELDS),
       footNote: "Number LRs in sequence; keep cancelled ones in the book."
+    })
+  },
+  {
+    name: "freight-bill-format",
+    pdf: FREIGHT_BILL_PDF,
+    image: FREIGHT_BILL_IMAGE,
+    html: page({
+      title: "Freight Bill / Tax Invoice",
+      sub: "Raise against the LRs covered, after the signed POD is back. Say who pays the GST.",
+      body: formTable(FREIGHT_BILL_FIELDS),
+      footNote: "Number bills in one series for each financial year."
     })
   },
   {

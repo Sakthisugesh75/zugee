@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-freight-bill-format.jpg',
+    chip: 'Fleet & Transport',
+    title: 'Freight Bill Format',
+    subtitle: 'Free Excel and PDF, with GST explained',
+  },
+  {
     file: 'blog-e-way-bill-for-transporters.jpg',
     chip: 'Fleet & Transport',
     title: 'E-Way Bill Guide',
