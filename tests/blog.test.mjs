@@ -170,7 +170,8 @@ test("'Read next' links point at a published post or a product page", () => {
     ...PRODUCTS.map(productPagePath).filter(Boolean),
     "/transport-management-software", // Zugetics Coming Soon page (lib/zugetics.js)
     "/tools/truck-trip-profit-calculator", // free tools (lib/tools.js)
-    "/tools/gst-calculator"
+    "/tools/gst-calculator",
+    "/contact" // demo booking page (lib/routes.js)
   ]);
   for (const post of BLOG_POSTS) {
     const hrefs = [

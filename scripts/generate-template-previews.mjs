@@ -21,6 +21,11 @@ import {
   FREIGHT_BILL_FIELDS,
   FREIGHT_BILL_IMAGE,
   FREIGHT_BILL_PDF,
+  HOSPITAL_BILL_FIELDS,
+  HOSPITAL_BILL_IMAGE,
+  HOSPITAL_BILL_ITEMS,
+  HOSPITAL_BILL_ITEMS_PDF,
+  HOSPITAL_BILL_PDF,
   LR_FIELDS,
   LR_IMAGE,
   LR_PDF,
@@ -216,6 +221,29 @@ const DOCUMENTS = [
       sub: "Raise against the LRs covered, after the signed POD is back. Say who pays the GST.",
       body: formTable(FREIGHT_BILL_FIELDS),
       footNote: "Number bills in one series for each financial year."
+    })
+  },
+  {
+    name: "hospital-bill-format",
+    pdf: HOSPITAL_BILL_PDF,
+    image: HOSPITAL_BILL_IMAGE,
+    html: page({
+      title: "Hospital Bill",
+      sub: "For OP bills and IP final bills. List each item on the itemised charges sheet and match its total here.",
+      body: formTable(HOSPITAL_BILL_FIELDS),
+      footNote: "Number bills in one series for each financial year."
+    })
+  },
+  {
+    name: "hospital-bill-itemised-charges",
+    pdf: HOSPITAL_BILL_ITEMS_PDF,
+    landscape: true,
+    html: page({
+      title: "Hospital Bill: Itemised Charges",
+      sub: "One line per service, test or medicine, with quantity and unit price. Attach to the bill.",
+      body: gridTable(HOSPITAL_BILL_ITEMS),
+      landscape: true,
+      footNote: "Use more sheets for a long stay; carry the total to the bill."
     })
   },
   {

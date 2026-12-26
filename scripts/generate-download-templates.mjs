@@ -18,6 +18,10 @@ import {
   DAILY_TRIP_SHEET_DOWNLOAD,
   FREIGHT_BILL_DOWNLOAD,
   FREIGHT_BILL_FIELDS,
+  HOSPITAL_BILL_DOWNLOAD,
+  HOSPITAL_BILL_FIELDS,
+  HOSPITAL_BILL_ITEMS,
+  HOSPITAL_BILL_ITEMS_DOWNLOAD,
   LR_DOWNLOAD,
   LR_FIELDS,
   LR_REGISTER,
@@ -45,7 +49,9 @@ const TEMPLATES = [
   { title: "PG Rent Register", grid: PG_RENT_REGISTER, href: PG_RENT_REGISTER_DOWNLOAD, created: "2026-12-05" },
   { title: "LR (Lorry Receipt)", fields: LR_FIELDS, href: LR_DOWNLOAD, created: "2026-12-06" },
   { title: "LR Register", grid: LR_REGISTER, href: LR_REGISTER_DOWNLOAD, created: "2026-12-06" },
-  { title: "Freight Bill", fields: FREIGHT_BILL_FIELDS, href: FREIGHT_BILL_DOWNLOAD, created: "2026-12-24" }
+  { title: "Freight Bill", fields: FREIGHT_BILL_FIELDS, href: FREIGHT_BILL_DOWNLOAD, created: "2026-12-24" },
+  { title: "Hospital Bill", fields: HOSPITAL_BILL_FIELDS, href: HOSPITAL_BILL_DOWNLOAD, created: "2026-12-26" },
+  { title: "Hospital Bill: Itemised Charges", grid: HOSPITAL_BILL_ITEMS, href: HOSPITAL_BILL_ITEMS_DOWNLOAD, created: "2026-12-26" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

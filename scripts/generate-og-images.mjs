@@ -155,6 +155,12 @@ const BLOG = [
     subtitle: 'Free template and monthly rent register',
   },
   {
+    file: 'blog-hospital-bill-format.jpg',
+    chip: 'Healthcare',
+    title: 'Hospital Bill Format',
+    subtitle: 'Free OP and IP bill template, Excel and PDF',
+  },
+  {
     file: 'blog-freight-bill-format.jpg',
     chip: 'Fleet & Transport',
     title: 'Freight Bill Format',
