@@ -9,6 +9,7 @@ import { productPages } from "@/lib/product-pages";
 import { publishedPosts, postPath } from "@/lib/blog";
 import { LEGAL_DRAFT, LEGAL_LAST_UPDATED_ISO, LEGAL_PAGES } from "@/lib/legal";
 import { GST_TOOL_PATH, GST_TOOL_UPDATED, TOOLS_PATH, TRUCK_TOOL_PATH, TRUCK_TOOL_UPDATED } from "@/lib/tools";
+import { TEMPLATES_PATH, TEMPLATES_UPDATED } from "@/lib/templates";
 import { ZUGETICS_PATH, ZUGETICS_UPDATED } from "@/lib/zugetics";
 
 // Bump when the homepage content changes. A fixed date (not new Date()) keeps lastModified
@@ -75,6 +76,12 @@ export default function sitemap() {
       lastModified: TRUCK_TOOL_UPDATED,
       changeFrequency: "monthly",
       priority: 0.6
+    },
+    {
+      url: `${SITE_URL}${TEMPLATES_PATH}`,
+      lastModified: TEMPLATES_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7
     },
     {
       url: `${SITE_URL}${TRUCK_TOOL_PATH}`,

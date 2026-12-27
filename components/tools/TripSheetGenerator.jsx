@@ -20,6 +20,7 @@ import {
   tripSheetRows,
   VEHICLE_TYPES
 } from "@/lib/trip-sheet";
+import { printSheetHtml } from "@/lib/sheet-output";
 import { formSheetXlsx } from "@/lib/xlsx";
 
 const INPUT =
@@ -33,30 +34,6 @@ const track = (name) => {
     window.clarity?.("event", name);
   } catch {}
 };
-
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-/** The filled sheet as a printable A4 page, in the look of the downloadable template. */
-function printPage(rows) {
-  const body = rows
-    .map(([label, value, bold]) => `<tr${bold ? ' class="b"' : ""}><th>${esc(label)}</th><td>${esc(value)}</td></tr>`)
-    .join("");
-  return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>${TITLE}</title>
-<style>
-@page { size: A4 portrait; margin: 14mm; }
-* { box-sizing: border-box; }
-body { margin: 0; color: #0f172a; font-family: "Segoe UI", Arial, sans-serif; }
-h1 { font-size: 24px; margin: 0 0 14px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { border: 1px solid #94a3b8; padding: 5px 10px; text-align: left; vertical-align: middle; height: 28px; }
-th { width: 40%; font-weight: 500; }
-tr.b th, tr.b td { font-weight: 700; }
-p { font-size: 11px; color: #64748b; margin: 12px 0 0; }
-</style></head><body>
-<h1>${TITLE}</h1><table><tbody>${body}</tbody></table>
-<p>Made with the free trip sheet generator at getzugee.com</p>
-</body></html>`;
-}
 
 /** @param {{ compact?: boolean }} props  compact: one column, for the reading width of a blog post. */
 export default function TripSheetGenerator({ compact = false }) {
@@ -90,7 +67,7 @@ export default function TripSheetGenerator({ compact = false }) {
       setNotice("Your browser blocked the print window. Allow pop-ups for this site, or use Download Excel.");
       return;
     }
-    win.document.write(printPage(tripSheetRows(sheet, outcome.result)));
+    win.document.write(printSheetHtml({ title: TITLE, rows: tripSheetRows(sheet, outcome.result), footer: "Made with the free trip sheet generator at getzugee.com" }));
     win.document.close();
     win.focus();
     win.print();

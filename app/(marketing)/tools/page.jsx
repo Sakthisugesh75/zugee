@@ -73,6 +73,11 @@ export default function ToolsPage() {
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-fg leading-[1.1] mb-5">Free tools for Indian businesses</h1>
           <p className="text-lg sm:text-xl text-slate-300 leading-relaxed mb-10">
             Quick calculators for everyday business sums. Free, no sign-up, and calculated in your browser, so nothing you type is sent anywhere.
+            Looking for a printable format instead?{" "}
+            <Link href="/templates" className="text-cyan-400 hover:text-cyan-300 underline">
+              See the free templates
+            </Link>
+            .
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 list-none p-0 m-0">
             {TOOLS.map((tool) => (
