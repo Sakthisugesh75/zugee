@@ -13,11 +13,14 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { activeGreeting } from "@/lib/festive";
 import { CLARITY_PROJECT_ID } from "@/lib/clarity";
+import { GTM_ID } from "@/lib/gtm";
 
 const ChatWidget = dynamic(() => import("@/components/chat/ChatWidget"), { ssr: false });
 const FestiveGreeting = dynamic(() => import("@/components/layout/FestiveGreeting"), { ssr: false });
 // Microsoft Clarity, started after the page is idle. Loaded only when a project ID is set.
 const ClarityLoader = dynamic(() => import("@/components/layout/ClarityLoader"), { ssr: false });
+// Google Tag Manager (Google Analytics 4), started after the page is idle. lib/gtm.js.
+const GtmLoader = dynamic(() => import("@/components/layout/GtmLoader"), { ssr: false });
 
 // Upper bound on the idle wait, so the chat always appears even on a page that never goes idle.
 const IDLE_TIMEOUT_MS = 3000;
@@ -47,6 +50,7 @@ export default function DeferredExtras() {
     <>
       <ChatWidget />
       {CLARITY_PROJECT_ID && <ClarityLoader />}
+      {GTM_ID && <GtmLoader />}
       {activeGreeting() && <FestiveGreeting />}
     </>
   );

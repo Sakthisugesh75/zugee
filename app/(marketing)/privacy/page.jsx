@@ -1,7 +1,8 @@
 // app/(marketing)/privacy/page.jsx
 // Privacy Policy. Every statement about what the website collects is taken from the code:
 // components/home/ContactSection.jsx, app/api/leads/route.js, lib/supabase.js, lib/email.js,
-// lib/subscriptions.js and lib/auth.js. If one of those changes, change this page too.
+// lib/subscriptions.js, lib/auth.js, lib/clarity.js and lib/gtm.js (the tags inside the Google Tag
+// Manager container count too). If one of those changes, change this page too.
 
 import Link from "next/link";
 import LegalPage, { ContactLines, KeyPoint, LegalTable } from "@/components/legal/LegalPage";
@@ -115,12 +116,19 @@ const sections = [
             assistant is hidden from these recordings. We use them only to find and fix problems with the website.
             Most ad and tracker blockers stop Clarity; blocking cookies for this site stops it linking your visits.
           </li>
+          <li>
+            <strong>Visit statistics:</strong> Google Analytics, loaded through Google Tag Manager, records the pages
+            you view, how far you scroll, file downloads, clicks on links to other sites, when you start using a form
+            (not what you type), the site that linked you here, your type of device and browser, and an approximate
+            location (city or region) worked out from your IP address. It is set up for statistics only: advertising
+            features are switched off. Most ad and tracker blockers stop it.
+          </li>
         </ul>
         <h3>What we do not collect</h3>
         <ul>
           <li>
-            We run no advertising scripts on this website. The only analytics are the visit counts and usage
-            recordings described above.
+            We run no advertising scripts on this website. The only analytics are the visit counts, usage
+            recordings and visit statistics described above.
           </li>
           <li>
             We never see or store card numbers, UPI PINs, net-banking passwords or OTPs. Payments reach our bank
@@ -209,6 +217,11 @@ const sections = [
               "Pages viewed, clicks, scrolling, mouse movement, device and browser type, and approximate location. Typing in our forms and chat is hidden. Microsoft handles this under its own privacy statement."
             ],
             [
+              "Google (Analytics and Tag Manager)",
+              "Counts and reports how visitors use this website",
+              "Pages viewed, scrolling, downloads, outbound clicks, form starts (not what you type), referring site, device and browser type, and approximate location. Advertising features are off. Google handles this under its own terms and privacy policy."
+            ],
+            [
               "WhatsApp (Meta)",
               "Messaging, when we contact you on WhatsApp",
               "Your phone number and the messages we exchange. We use the standard WhatsApp app. Messages are sent by a person on our team, not by an automated system. WhatsApp is operated by Meta under its own privacy policy."
@@ -277,6 +290,10 @@ const sections = [
             [
               "Usage recordings (Microsoft Clarity)",
               "Recordings are kept for 30 days. Summary figures such as heatmaps are kept for up to 13 months."
+            ],
+            [
+              "Visit statistics (Google Analytics)",
+              "Data about individual visits is kept for up to 14 months. Reports of totals, with no individual visits, are kept while our account exists."
             ],
             [
               "Website request logs",
@@ -363,11 +380,12 @@ const sections = [
     body: (
       <>
         <KeyPoint>
-          <strong>This website sets no advertising cookies.</strong> Its only analytics cookies are the two Microsoft
-          Clarity cookies below, used to understand how visitors use the site. Vercel Web Analytics, our hosting
-          provider&apos;s visit counter, loads from this website and uses no cookies or browser storage. Everything
-          else this website keeps in your browser is needed for features you use, listed below. Most ad and tracker
-          blockers stop Clarity, and you can block or delete its cookies in your browser settings.
+          <strong>This website sets no advertising cookies.</strong> Its only analytics cookies are the Microsoft
+          Clarity and Google Analytics cookies below, used to understand how visitors use the site. Vercel Web
+          Analytics, our hosting provider&apos;s visit counter, loads from this website and uses no cookies or browser
+          storage. Everything else this website keeps in your browser is needed for features you use, listed below.
+          Most ad and tracker blockers stop Clarity and Google Analytics, and you can block or delete their cookies in
+          your browser settings.
         </KeyPoint>
         <LegalTable
           head={["Cookie or storage", "Who gets it", "Purpose", "Lasts"]}
@@ -389,6 +407,12 @@ const sections = [
               "Every visitor (Microsoft, for us)",
               "_clck links your visits from the same browser with a random ID; _clsk groups the pages of one visit. Neither holds your name or contact details.",
               "_clck 1 year, _clsk 1 day"
+            ],
+            [
+              "_ga and _ga_N4CCQ39H8J (Google Analytics cookies)",
+              "Every visitor (Google, for us)",
+              "_ga tells apart visits from different browsers with a random ID; _ga_N4CCQ39H8J keeps track of the current visit. Neither holds your name or contact details.",
+              "2 years"
             ],
             [
               "zugee-theme (local storage)",

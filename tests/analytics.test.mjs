@@ -26,6 +26,26 @@ test("Clarity records only the real site, not Vercel previews or local builds", 
   assert.match(read("components/layout/ClarityLoader.jsx"), /shouldRecordHost\(window\.location\.hostname\)/);
 });
 
+test("Google Tag Manager starts once, late, on the real site only, with advertising denied", async () => {
+  const src = read("components/layout/GtmLoader.jsx");
+  assert.equal((src.match(/googletagmanager\.com\/gtm\.js/g) || []).length, 1, "one container load");
+  assert.match(src, /shouldRecordHost\(window\.location\.hostname\)/);
+  // Consent mode is set before the container is requested.
+  assert.ok(src.indexOf('"consent", "default"') < src.indexOf("createElement"), "consent before the script");
+  const { GTM_CONSENT, GTM_ID } = await import("../lib/gtm.js");
+  assert.match(GTM_ID, /^GTM-[A-Z0-9]+$/);
+  assert.deepEqual(GTM_CONSENT, { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  assert.match(read("components/layout/DeferredExtras.jsx"), /GTM_ID && <GtmLoader \/>/);
+  // GA4 comes only through the container: a second, direct gtag.js would count every page view twice.
+  for (const file of ["app/layout.jsx", "app/(marketing)/layout.jsx", "components/layout/DeferredExtras.jsx", "components/layout/GtmLoader.jsx"]) {
+    assert.ok(!/gtag\/js\?id=G-/.test(read(file)), `${file} loads GA4 directly`);
+  }
+  // The policy names Google Analytics and its cookies.
+  const privacy = read("app/(marketing)/privacy/page.jsx");
+  assert.match(privacy, /Google \(Analytics and Tag Manager\)/);
+  assert.match(privacy, /_ga and _ga_N4CCQ39H8J/);
+});
+
 test("typing in the demo form and the chat is masked from recordings", () => {
   assert.match(read("components/home/ContactSection.jsx"), /<form\s+data-clarity-mask="True"/);
   assert.match(read("components/chat/ChatWidget.jsx"), /data-clarity-mask="True"/);

@@ -16,13 +16,16 @@ const isProduction = process.env.NODE_ENV === "production";
 // Microsoft Clarity (loaded only after a visitor allows it; components/layout/AnalyticsConsent.jsx)
 // fetches its script from *.clarity.ms and sends data to *.clarity.ms and c.bing.com.
 const CLARITY_SOURCES = "https://*.clarity.ms https://c.bing.com";
+// Google Tag Manager (components/layout/GtmLoader.jsx) loads from googletagmanager.com; its Google
+// Analytics 4 tag sends hits to *.google-analytics.com and *.analytics.google.com.
+const GOOGLE_TAG_SOURCES = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${CLARITY_SOURCES}`,
+  `script-src 'self' 'unsafe-inline' ${CLARITY_SOURCES} https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${CLARITY_SOURCES}`,
+  `img-src 'self' data: blob: ${CLARITY_SOURCES} ${GOOGLE_TAG_SOURCES}`,
   "font-src 'self'",
-  `connect-src 'self' https://*.supabase.co ${CLARITY_SOURCES}`,
+  `connect-src 'self' https://*.supabase.co ${CLARITY_SOURCES} ${GOOGLE_TAG_SOURCES}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
