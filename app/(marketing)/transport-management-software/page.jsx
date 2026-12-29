@@ -71,6 +71,14 @@ export default function ZugeticsPage() {
           <p className="mt-4 text-sm text-slate-400 max-w-3xl">
             The demo opens in a new tab. Its company and figures are made up, and features marked Planned are simulated.
           </p>
+          {/* Buyers who need software now should not have to scroll past a product that isn't on sale (SEO audit, 2026-12-29). */}
+          <p className="mt-6 text-base text-slate-200 max-w-3xl">
+            Need software for your own vehicles today?{" "}
+            <Link href="/fleet-management-software" className="inline-flex items-center gap-1 font-semibold text-cyan-400 hover:text-cyan-300 hover:underline">
+              ZUGEE Fleet is available now
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 

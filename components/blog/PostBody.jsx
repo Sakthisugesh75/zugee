@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, FileText } from "lucide-react";
+import WhatsAppDemoLink from "@/components/blog/WhatsAppDemoLink";
 import LrGenerator from "@/components/tools/LrGenerator";
 import TripSheetGenerator from "@/components/tools/TripSheetGenerator";
 import TruckProfitCalculator from "@/components/tools/TruckProfitCalculator";
@@ -208,6 +209,7 @@ function Block({ block }) {
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
             ))}
+            {block.whatsappDemo && <WhatsAppDemoLink product={block.whatsappDemo.product} page={block.whatsappDemo.page} />}
           </p>
         </aside>
       );

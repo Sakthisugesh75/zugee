@@ -10,6 +10,7 @@ import Link from "next/link";
 import TutuPerch from "@/components/chat/TutuPerch";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { DEFAULT_REQUEST_TYPE, REQUEST_TYPES } from "@/lib/lead-request";
+import { track } from "@/lib/track";
 
 // Keep in sync with the limits enforced in app/api/leads/route.js
 const MAX_LENGTHS = { name: 120, phone: 25, email: 254, company: 160, message: 2000 };
@@ -102,6 +103,8 @@ export default function ContactSection({
           isPricingCall: requestType === "pricing_call"
         });
         setSubmitStatus("success");
+        // The request type only: never the name, phone or anything else typed (lib/track.js).
+        track("demo_request", { request_type: requestType });
       } else {
         setSubmitStatus("error");
         setErrorMessage(result.error || "We couldn't send your details. Please check the form and try again.");

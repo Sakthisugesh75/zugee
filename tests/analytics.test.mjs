@@ -46,6 +46,33 @@ test("Google Tag Manager starts once, late, on the real site only, with advertis
   assert.match(privacy, /_ga and _ga_N4CCQ39H8J/);
 });
 
+test("site events go to Clarity and GA4 through one helper, with nothing personal", async () => {
+  const { track } = await import("../lib/track.js");
+  const calls = [];
+  globalThis.window = { clarity: (...a) => calls.push(["clarity", ...a]), gtag: (...a) => calls.push(["gtag", ...a]) };
+  try {
+    track("lr_print");
+    track("whatsapp_demo_click", { page_name: "LR format" });
+    delete window.gtag;
+    track("lr_excel"); // GA4 not loaded (local, preview or blocked): no error
+  } finally {
+    delete globalThis.window;
+  }
+  assert.deepEqual(calls, [
+    ["clarity", "event", "lr_print"],
+    ["gtag", "event", "lr_print", {}],
+    ["clarity", "event", "whatsapp_demo_click"],
+    ["gtag", "event", "whatsapp_demo_click", { page_name: "LR format" }],
+    ["clarity", "event", "lr_excel"]
+  ]);
+  // The tools use the shared helper, and the demo form sends only the request type.
+  for (const file of ["components/tools/LrGenerator.jsx", "components/tools/TripSheetGenerator.jsx"]) {
+    assert.match(read(file), /from "@\/lib\/track"/, file);
+    assert.ok(!/window\.clarity/.test(read(file)), `${file} calls Clarity directly`);
+  }
+  assert.match(read("components/home/ContactSection.jsx"), /track\("demo_request", \{ request_type: requestType \}\)/);
+});
+
 test("typing in the demo form and the chat is masked from recordings", () => {
   assert.match(read("components/home/ContactSection.jsx"), /<form\s+data-clarity-mask="True"/);
   assert.match(read("components/chat/ChatWidget.jsx"), /data-clarity-mask="True"/);

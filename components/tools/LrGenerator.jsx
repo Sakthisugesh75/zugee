@@ -13,6 +13,7 @@ import { Download, Printer, RotateCcw } from "lucide-react";
 import { calculateLr, EMPTY_LR, FREIGHT_TERMS, GST_PAYERS, LR_COPIES, LR_EXAMPLE, LrInputError, lrRows } from "@/lib/lr";
 import { printSheetHtml } from "@/lib/sheet-output";
 import { formatRupees } from "@/lib/trip-sheet";
+import { track } from "@/lib/track";
 import { formSheetXlsx } from "@/lib/xlsx";
 
 const INPUT =
@@ -20,12 +21,6 @@ const INPUT =
 const LABEL = "block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5";
 const TITLE = "LR (Lorry Receipt / Bilty)";
 
-/** Clarity custom event, when Clarity is loaded (lib/clarity.js); a no-op otherwise. */
-const track = (name) => {
-  try {
-    window.clarity?.("event", name);
-  } catch {}
-};
 
 /** @param {{ compact?: boolean }} props  compact: one column, for the reading width of a blog post. */
 export default function LrGenerator({ compact = false }) {

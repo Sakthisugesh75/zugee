@@ -68,3 +68,17 @@ test("the generators are embedded in the posts their links point to", () => {
     assert.ok(getPost(slug).blocks.some((b) => b.type === "tool" && b.tool === tool), `${slug} embeds ${tool}`);
   }
 });
+
+test("transport template posts offer ZUGEE Fleet first, with a WhatsApp demo link naming the page", async () => {
+  const { whatsappDemoUrl } = await import("../lib/site.js");
+  for (const slug of ["lr-format", "freight-bill-format", "trip-sheet-format", "truck-trip-profit-calculation"]) {
+    const boxes = getPost(slug).blocks.filter((b) => b.type === "nextStep");
+    assert.ok(boxes.length > 0, `${slug} has a next-step box`);
+    for (const box of boxes) assert.equal(box.links[0].href, "/fleet-management-software", `${slug}: Fleet comes first`);
+    const wa = boxes.find((b) => b.whatsappDemo)?.whatsappDemo;
+    assert.equal(wa?.product, "ZUGEE Fleet", `${slug} has the WhatsApp demo link`);
+    assert.match(decodeURIComponent(whatsappDemoUrl(wa.product, wa.page)), new RegExp(`your ${wa.page} page.*ZUGEE Fleet`));
+  }
+  // The freight bill post closes on Fleet (sold today), not Zugetics (coming soon).
+  assert.equal(getPost("freight-bill-format").zugeticsCta, undefined);
+});

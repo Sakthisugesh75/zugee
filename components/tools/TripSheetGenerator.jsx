@@ -21,19 +21,13 @@ import {
   VEHICLE_TYPES
 } from "@/lib/trip-sheet";
 import { printSheetHtml } from "@/lib/sheet-output";
+import { track } from "@/lib/track";
 import { formSheetXlsx } from "@/lib/xlsx";
 
 const INPUT =
   "w-full min-w-0 rounded-xl bg-canvas border border-line px-3 py-2.5 text-base text-fg placeholder:text-slate-500 focus:outline-none focus:border-cyan-400";
 const LABEL = "block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5";
 const TITLE = "Trip Sheet";
-
-/** Clarity custom event, when Clarity is loaded (lib/clarity.js); a no-op otherwise. */
-const track = (name) => {
-  try {
-    window.clarity?.("event", name);
-  } catch {}
-};
 
 /** @param {{ compact?: boolean }} props  compact: one column, for the reading width of a blog post. */
 export default function TripSheetGenerator({ compact = false }) {
