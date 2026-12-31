@@ -25,6 +25,30 @@ import {
   HOSPITAL_BILL_IMAGE,
   HOSPITAL_BILL_ITEMS,
   HOSPITAL_BILL_ITEMS_PDF,
+  IP_REGISTER,
+  IP_REGISTER_PDF,
+  OPD_REGISTER,
+  OPD_REGISTER_PDF,
+  SCHOOL_FEE_RECEIPT_FIELDS,
+  SCHOOL_FEE_RECEIPT_IMAGE,
+  SCHOOL_FEE_RECEIPT_PDF,
+  SCHOOL_FEE_REGISTER,
+  SCHOOL_FEE_REGISTER_PDF,
+  ENQUIRY_FORM_FIELDS,
+  ENQUIRY_FORM_IMAGE,
+  ENQUIRY_FORM_PDF,
+  LEAD_TRACKER,
+  LEAD_TRACKER_PDF,
+  SITE_VISIT_FORM_FIELDS,
+  TOUR_ITINERARY,
+  TOUR_ITINERARY_PDF,
+  TOUR_QUOTATION_FIELDS,
+  TOUR_QUOTATION_IMAGE,
+  TOUR_QUOTATION_PDF,
+  SITE_VISIT_FORM_IMAGE,
+  SITE_VISIT_FORM_PDF,
+  SITE_VISIT_REGISTER,
+  SITE_VISIT_REGISTER_PDF,
   HOSPITAL_BILL_PDF,
   LR_FIELDS,
   LR_IMAGE,
@@ -244,6 +268,122 @@ const DOCUMENTS = [
       body: gridTable(HOSPITAL_BILL_ITEMS),
       landscape: true,
       footNote: "Use more sheets for a long stay; carry the total to the bill."
+    })
+  },
+  {
+    name: "opd-register-format",
+    pdf: OPD_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "OPD Register",
+      sub: "One line per outpatient visit. Write the UHID on every line; N = new patient, R = revisit.",
+      body: gridTable(OPD_REGISTER),
+      landscape: true,
+      footNote: "Total the patients and fees at the end of the day."
+    })
+  },
+  {
+    name: "ip-admission-register",
+    pdf: IP_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "IP Admission Register",
+      sub: "One line per admission. Fill in the left side on admission and the right side on discharge.",
+      body: gridTable(IP_REGISTER),
+      landscape: true,
+      footNote: "An open line means the patient is still admitted."
+    })
+  },
+  {
+    name: "site-visit-form",
+    pdf: SITE_VISIT_FORM_PDF,
+    image: SITE_VISIT_FORM_IMAGE,
+    html: page({
+      title: "Site Visit Form",
+      sub: "Fill in at the site, with the buyer. Agree the next step and its date before they leave.",
+      body: formTable(SITE_VISIT_FORM_FIELDS),
+      footNote: "Enter every visit in the site visit register the same day."
+    })
+  },
+  {
+    name: "site-visit-register",
+    pdf: SITE_VISIT_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "Site Visit Register",
+      sub: "One line per visit. Update the status as the lead moves: follow-up done, second visit, booked or dropped.",
+      body: gridTable(SITE_VISIT_REGISTER),
+      landscape: true,
+      footNote: "Call every visitor within a day."
+    })
+  },
+  {
+    name: "school-fee-receipt",
+    pdf: SCHOOL_FEE_RECEIPT_PDF,
+    image: SCHOOL_FEE_RECEIPT_IMAGE,
+    html: page({
+      title: "School Fee Receipt",
+      sub: "One receipt per payment. List each fee head; show the tuition fee on its own line.",
+      body: formTable(SCHOOL_FEE_RECEIPT_FIELDS),
+      footNote: "Number receipts in one series for the year."
+    })
+  },
+  {
+    name: "school-fee-register",
+    pdf: SCHOOL_FEE_REGISTER_PDF,
+    landscape: true,
+    html: page({
+      title: "Class-wise Fee Register",
+      sub: "One sheet per class and section. Write the amount and receipt number as each term is paid.",
+      body: gridTable(SCHOOL_FEE_REGISTER),
+      landscape: true,
+      footNote: "Remind parents with a balance before the term ends."
+    })
+  },
+  {
+    name: "tour-quotation-format",
+    pdf: TOUR_QUOTATION_PDF,
+    image: TOUR_QUOTATION_IMAGE,
+    html: page({
+      title: "Tour Quotation",
+      sub: "Page 1 of 2: the price offer. Attach the day-wise itinerary as page 2.",
+      body: formTable(TOUR_QUOTATION_FIELDS),
+      footNote: "Give each revision a new number or version."
+    })
+  },
+  {
+    name: "tour-itinerary-format",
+    pdf: TOUR_ITINERARY_PDF,
+    landscape: true,
+    html: page({
+      title: "Day-wise Itinerary",
+      sub: "Page 2 of the quotation. One line per day: route, sightseeing, night stay and meals.",
+      body: gridTable(TOUR_ITINERARY),
+      landscape: true,
+      footNote: "Keep sightseeing realistic for the driving time."
+    })
+  },
+  {
+    name: "enquiry-form",
+    pdf: ENQUIRY_FORM_PDF,
+    image: ENQUIRY_FORM_IMAGE,
+    html: page({
+      title: "Enquiry Form",
+      sub: "Fill in while the customer is talking. Copy it onto the lead tracker the same day.",
+      body: formTable(ENQUIRY_FORM_FIELDS),
+      footNote: "Every open enquiry needs a next follow-up date."
+    })
+  },
+  {
+    name: "lead-tracker",
+    pdf: LEAD_TRACKER_PDF,
+    landscape: true,
+    html: page({
+      title: "Lead Tracker",
+      sub: "One line per enquiry. Stages: new, quoted, negotiating, won, lost. Write the reason for every lost enquiry.",
+      body: gridTable(LEAD_TRACKER),
+      landscape: true,
+      footNote: "Each morning, call every lead whose follow-up date is today or earlier."
     })
   },
   {

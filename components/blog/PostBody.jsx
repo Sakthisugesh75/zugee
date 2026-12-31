@@ -85,8 +85,10 @@ function DataTable({ block }) {
           </tr>
         </thead>
         <tbody>
-          {block.rows.map((row) => (
-            <tr key={row.cells[0]} className={`border-b border-line last:border-b-0 ${row.bold ? "bg-ink/[0.03]" : ""} ${stack.tr}`}>
+          {/* Rows are fixed content and never reorder, so the index is a safe key; a first cell can repeat
+              (two enquiries on the same date). */}
+          {block.rows.map((row, i) => (
+            <tr key={i} className={`border-b border-line last:border-b-0 ${row.bold ? "bg-ink/[0.03]" : ""} ${stack.tr}`}>
               <th scope="row" className={`px-4 py-2.5 align-top ${row.bold ? "font-bold text-fg" : "font-medium text-slate-200"} ${stack.th}`}>
                 {row.cells[0]}
               </th>

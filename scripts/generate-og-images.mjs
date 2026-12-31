@@ -161,6 +161,36 @@ const BLOG = [
     subtitle: 'Free OP and IP bill template, Excel and PDF',
   },
   {
+    file: 'blog-opd-register-format.jpg',
+    chip: 'Healthcare',
+    title: 'OPD Register Format',
+    subtitle: 'Free OP and IP register, Excel and PDF',
+  },
+  {
+    file: 'blog-site-visit-form-real-estate.jpg',
+    chip: 'Real Estate',
+    title: 'Site Visit Form',
+    subtitle: 'Free real estate template, Excel and PDF',
+  },
+  {
+    file: 'blog-school-fee-receipt-format.jpg',
+    chip: 'Education',
+    title: 'School Fee Receipt',
+    subtitle: 'Free template and fee register, Excel and PDF',
+  },
+  {
+    file: 'blog-tour-quotation-format.jpg',
+    chip: 'Travel',
+    title: 'Tour Quotation Format',
+    subtitle: 'Free template with day-wise itinerary',
+  },
+  {
+    file: 'blog-lead-tracker-excel-template.jpg',
+    chip: 'Business Software',
+    title: 'Lead Tracker in Excel',
+    subtitle: 'Free enquiry form and follow-up sheet',
+  },
+  {
     file: 'blog-freight-bill-format.jpg',
     chip: 'Fleet & Transport',
     title: 'Freight Bill Format',
@@ -194,7 +224,7 @@ const BLOG = [
     file: 'blog-what-is-fleet-management-software.jpg',
     chip: 'Fleet & Transport',
     title: 'What Is Fleet Software?',
-    subtitle: 'Meaning, types and who needs it',
+    subtitle: 'Meaning and how it works, step by step',
   },
   {
     file: 'blog-excel-vs-fleet-management-software.jpg',
