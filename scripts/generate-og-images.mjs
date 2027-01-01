@@ -191,6 +191,12 @@ const BLOG = [
     subtitle: 'Free enquiry form and follow-up sheet',
   },
   {
+    file: 'blog-how-to-manage-hospital-or-clinic.jpg',
+    chip: 'Healthcare',
+    title: 'Run a Hospital or Clinic',
+    subtitle: 'The complete guide: every desk, step by step',
+  },
+  {
     file: 'blog-water-can-delivery-register.jpg',
     chip: 'Water Supply',
     title: 'Water Can Register',
