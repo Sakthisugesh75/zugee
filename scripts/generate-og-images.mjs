@@ -191,6 +191,12 @@ const BLOG = [
     subtitle: 'Free enquiry form and follow-up sheet',
   },
   {
+    file: 'blog-water-can-delivery-register.jpg',
+    chip: 'Water Supply',
+    title: 'Water Can Register',
+    subtitle: 'Free route sheet and customer card, Excel and PDF',
+  },
+  {
     file: 'blog-freight-bill-format.jpg',
     chip: 'Fleet & Transport',
     title: 'Freight Bill Format',

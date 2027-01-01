@@ -41,6 +41,11 @@ import {
   LEAD_TRACKER_PDF,
   SITE_VISIT_FORM_FIELDS,
   TOUR_ITINERARY,
+  WATER_CUSTOMER_CARD,
+  WATER_CUSTOMER_CARD_IMAGE,
+  WATER_CUSTOMER_CARD_PDF,
+  WATER_ROUTE_SHEET,
+  WATER_ROUTE_SHEET_PDF,
   TOUR_ITINERARY_PDF,
   TOUR_QUOTATION_FIELDS,
   TOUR_QUOTATION_IMAGE,
@@ -384,6 +389,29 @@ const DOCUMENTS = [
       body: gridTable(LEAD_TRACKER),
       landscape: true,
       footNote: "Each morning, call every lead whose follow-up date is today or earlier."
+    })
+  },
+  {
+    name: "water-can-route-sheet",
+    pdf: WATER_ROUTE_SHEET_PDF,
+    landscape: true,
+    html: page({
+      title: "Water Can Route Sheet",
+      sub: "One per van per day. Write empties at every stop; cans held = before + delivered − empties.",
+      body: gridTable(WATER_ROUTE_SHEET),
+      landscape: true,
+      footNote: "Match cans loaded and returned, and cash and UPI collected, every evening."
+    })
+  },
+  {
+    name: "water-can-customer-card",
+    pdf: WATER_CUSTOMER_CARD_PDF,
+    image: WATER_CUSTOMER_CARD_IMAGE,
+    html: page({
+      title: "Water Can Customer Card",
+      sub: "One per regular customer per month. One line per delivery; keep the running balance.",
+      body: gridTable(WATER_CUSTOMER_CARD),
+      footNote: "Bill offices and apartments from the monthly total."
     })
   },
   {

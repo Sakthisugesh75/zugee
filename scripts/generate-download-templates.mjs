@@ -53,6 +53,10 @@ import {
   TOUR_QUOTATION_DOWNLOAD,
   TOUR_QUOTATION_FIELDS,
   TRIP_SHEET_DOWNLOAD,
+  WATER_CUSTOMER_CARD,
+  WATER_CUSTOMER_CARD_DOWNLOAD,
+  WATER_ROUTE_SHEET,
+  WATER_ROUTE_SHEET_DOWNLOAD,
   TRIP_SHEET_FIELDS
 } from "../lib/blog.js";
 
@@ -81,7 +85,9 @@ const TEMPLATES = [
   { title: "Tour Quotation", fields: TOUR_QUOTATION_FIELDS, href: TOUR_QUOTATION_DOWNLOAD, created: "2026-12-31" },
   { title: "Day-wise Itinerary", grid: TOUR_ITINERARY, href: TOUR_ITINERARY_DOWNLOAD, created: "2026-12-31" },
   { title: "Enquiry Form", fields: ENQUIRY_FORM_FIELDS, href: ENQUIRY_FORM_DOWNLOAD, created: "2026-12-31" },
-  { title: "Lead Tracker", grid: LEAD_TRACKER, href: LEAD_TRACKER_DOWNLOAD, created: "2026-12-31" }
+  { title: "Lead Tracker", grid: LEAD_TRACKER, href: LEAD_TRACKER_DOWNLOAD, created: "2026-12-31" },
+  { title: "Water Can Route Sheet", grid: WATER_ROUTE_SHEET, href: WATER_ROUTE_SHEET_DOWNLOAD, created: "2027-01-01" },
+  { title: "Water Can Customer Card", grid: WATER_CUSTOMER_CARD, href: WATER_CUSTOMER_CARD_DOWNLOAD, created: "2027-01-01" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

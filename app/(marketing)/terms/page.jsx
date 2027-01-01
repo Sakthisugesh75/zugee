@@ -10,7 +10,7 @@ import { PRODUCTS, availableProducts } from "@/lib/products";
 
 export const metadata = legalMetadata({
   path: "/terms",
-  title: "Terms of Service",
+  title: "Terms of Service for ZUGEE Software",
   description:
     "The terms for ZUGEE's business software: the one-time setup fee, monthly subscription, payment, your data, support, liability and how to end the agreement."
 });

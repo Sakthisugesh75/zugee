@@ -10,7 +10,7 @@ import { COMPANY, legalMetadata } from "@/lib/legal";
 
 export const metadata = legalMetadata({
   path: "/privacy",
-  title: "Privacy Policy",
+  title: "Privacy Policy: What We Collect and Why",
   description:
     "What ZUGEE collects through its website and products, why, which companies handle it for us, how long we keep it, and how to see, correct or delete your data."
 });

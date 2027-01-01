@@ -91,7 +91,9 @@ test("the structured data carries only the company's own number", () => {
   assert.equal(organizationSchema("https://www.example.com").telephone, PHONE_E164);
   for (const schema of [organizationSchema("https://www.example.com"), homePageSchema("https://www.example.com")]) {
     const json = JSON.stringify(schema).split(PHONE_E164).join("");
-    assert.equal((json.match(/"telephone"/g) || []).length, schema["@type"] === "Organization" ? 1 : 0);
+    // Organization: its own telephone and its support ContactPoint's, both PHONE_E164 (checked above).
+    assert.equal((json.match(/"telephone"/g) || []).length, schema["@type"] === "Organization" ? 2 : 0);
+    if (schema["@type"] === "Organization") assert.equal(schema.contactPoint.telephone, PHONE_E164);
     for (const pattern of PHONE_PATTERNS) {
       assert.ok(!pattern.test(json), `structured data matches ${pattern}`);
     }

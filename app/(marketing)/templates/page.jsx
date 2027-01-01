@@ -115,7 +115,7 @@ export default function TemplatesPage() {
                       {t.generator && (
                         <Link href={t.generator} className={`${PILL} !border-cyan-500/50 !text-cyan-300`}>
                           <PencilLine className="w-4 h-4" aria-hidden="true" />
-                          Fill in online
+                          Fill in online<span className="sr-only">: {t.name}</span>
                         </Link>
                       )}
                       <a href={t.xlsx} download className={PILL}>
