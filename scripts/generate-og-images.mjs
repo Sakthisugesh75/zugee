@@ -191,6 +191,12 @@ const BLOG = [
     subtitle: 'Free enquiry form and follow-up sheet',
   },
   {
+    file: 'blog-discharge-summary-format.jpg',
+    chip: 'Healthcare',
+    title: 'Discharge Summary Format',
+    subtitle: 'Free template with the IRDAI fields, Excel and PDF',
+  },
+  {
     file: 'blog-how-to-manage-hospital-or-clinic.jpg',
     chip: 'Healthcare',
     title: 'Run a Hospital or Clinic',

@@ -25,6 +25,11 @@ import {
   HOSPITAL_BILL_IMAGE,
   HOSPITAL_BILL_ITEMS,
   HOSPITAL_BILL_ITEMS_PDF,
+  DISCHARGE_MEDICINES,
+  DISCHARGE_MEDICINES_PDF,
+  DISCHARGE_SUMMARY_FIELDS,
+  DISCHARGE_SUMMARY_IMAGE,
+  DISCHARGE_SUMMARY_PDF,
   IP_REGISTER,
   IP_REGISTER_PDF,
   OPD_REGISTER,
@@ -273,6 +278,29 @@ const DOCUMENTS = [
       body: gridTable(HOSPITAL_BILL_ITEMS),
       landscape: true,
       footNote: "Use more sheets for a long stay; carry the total to the bill."
+    })
+  },
+  {
+    name: "discharge-summary-format",
+    pdf: DISCHARGE_SUMMARY_PDF,
+    image: DISCHARGE_SUMMARY_IMAGE,
+    html: page({
+      title: "Discharge Summary",
+      sub: "Written by the treating consultant, given to every patient at discharge. Attach the medicines sheet.",
+      body: formTable(DISCHARGE_SUMMARY_FIELDS),
+      footNote: "Keep a signed copy in the patient's file."
+    })
+  },
+  {
+    name: "discharge-medicines-sheet",
+    pdf: DISCHARGE_MEDICINES_PDF,
+    landscape: true,
+    html: page({
+      title: "Discharge Medicines & Follow-up Sheet",
+      sub: "One line per medicine, in plain words. Go through it with the patient or attendant before they leave.",
+      body: gridTable(DISCHARGE_MEDICINES),
+      landscape: true,
+      footNote: "Write generic names; mark any medicine that must not be stopped suddenly."
     })
   },
   {

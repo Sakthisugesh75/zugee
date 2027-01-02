@@ -51,3 +51,8 @@ next-env.d.ts
 .claude/skills/seo-*/
 .claude/agents/seo-*.md
 seo-reports/
+# claude-blog skills, agents and scripts, installed locally from AgriciDaniel/claude-blog (v2.4.1)
+.claude/skills/blog/
+.claude/skills/blog-*/
+.claude/agents/blog-*.md
+.claude/scripts/
