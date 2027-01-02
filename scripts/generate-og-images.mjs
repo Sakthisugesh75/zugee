@@ -191,6 +191,24 @@ const BLOG = [
     subtitle: 'Free enquiry form and follow-up sheet',
   },
   {
+    file: 'blog-medical-records-retention-india.jpg',
+    chip: 'Healthcare',
+    title: 'Medical Records Retention',
+    subtitle: 'How long to keep them: India and Tamil Nadu',
+  },
+  {
+    file: 'blog-clinic-management-software-buyers-guide.jpg',
+    chip: 'Healthcare',
+    title: 'Choosing Clinic Software',
+    subtitle: 'Features, data questions, pricing and a demo test',
+  },
+  {
+    file: 'blog-what-is-hospital-management-software.jpg',
+    chip: 'Healthcare',
+    title: 'What Is Hospital Software?',
+    subtitle: 'Meaning, modules, and HMS vs clinic software vs EMR',
+  },
+  {
     file: 'blog-discharge-summary-format.jpg',
     chip: 'Healthcare',
     title: 'Discharge Summary Format',
